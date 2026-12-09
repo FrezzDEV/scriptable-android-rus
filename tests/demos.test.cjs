@@ -32,8 +32,8 @@ if (!isMainThread && workerData?.demoHarness) {
           let result;
           if (action === 'device.battery') result = { level: .75, isCharging: true, isDischarging: false, isFullyCharged: false };
           else if (action === 'date.format') {
-            assert.equal(payload.locale, 'zh-CN'); assert.ok(Number.isFinite(payload.timestamp)); assert.equal(payload.timeZone, null);
-            const formattedFixtures = { 'MM-dd HH:mm': '10-10 12:34', 'MM月dd日 EEEE': '10月10日 星期六' };
+            assert.equal(payload.locale, 'ru-RU'); assert.ok(Number.isFinite(payload.timestamp)); assert.equal(payload.timeZone, null);
+            const formattedFixtures = { 'MM-dd HH:mm': '10-10 12:34', 'd MMMM EEEE': '10 октября, суббота' };
             assert.ok(Object.hasOwn(formattedFixtures, payload.dateFormat), 'Unexpected native date pattern');
             result = formattedFixtures[payload.dateFormat];
           }
@@ -58,7 +58,7 @@ if (!isMainThread && workerData?.demoHarness) {
     Promise.resolve(sandbox.onmessage({ data: message })).catch(error => parentPort.postMessage({ type: 'error', message: error.message, stack: error.stack }));
   });
 } else {
-  const noteText = '今天的灵感：给每个示例做真实运行回归。';
+  const noteText = 'Идея на сегодня: проверить работу всех встроенных примеров.';
   const networkTodo = { userId: 1, id: 1, title: 'fixture todo', completed: false };
   const calendar = { identifier: 'fixture-calendar', title: 'Fixture Calendar', kind: 'events', color: '#6370ee', allowsContentModifications: true };
   const current = new Date();
@@ -96,7 +96,7 @@ if (!isMainThread && workerData?.demoHarness) {
   async function runExample(example, options = {}) {
     const messages = [], operations = [], syncOperations = [], imports = [], files = structuredClone(options.files || {});
     const notifications = [], webviews = new Map();
-    let clipboard = '  第一段\n\n\n\n第二段  ', terminal;
+    let clipboard = '  Первая строка\n\n\n\nВторая строка  ', terminal;
     const worker = new Worker(__filename, { workerData: { demoHarness: true } });
     const reply = (operation, ok, result, error) => worker.postMessage({ type: 'hostResult', id: operation.id, ok, result, error });
     const emit = (operation, event) => worker.postMessage({ type: 'hostEvent', id: operation.id, event });
@@ -106,7 +106,7 @@ if (!isMainThread && workerData?.demoHarness) {
       switch (operation.action) {
         case 'alert': {
           validateAlertFields(p); assert.equal(p.textFields.length, 1); assert.equal(p.actions.length, 1);
-          const value = example.id === 'example-notes' ? noteText : '测试者';
+          const value = example.id === 'example-notes' ? noteText : 'Тестировщик';
           return { index: options.cancelAlert ? -1 : 0, values: [value] };
         }
         case 'file.op':
@@ -133,7 +133,7 @@ if (!isMainThread && workerData?.demoHarness) {
           return null; // Simulate the user dismissing after selection.
         }
         case 'webview.load':
-          assert.equal(p.mode, 'html'); assert.match(p.html, /本地网页/); assert.match(p.html, /<button/);
+          assert.equal(p.mode, 'html'); assert.match(p.html, /Локальная веб-страница/); assert.match(p.html, /<button/);
           webviews.set(p.webviewId, { html: p.html, context: vm.createContext({}) }); return null;
         case 'webview.evaluate': {
           const view = webviews.get(p.webviewId); assert.ok(view, 'Load precedes evaluation'); assert.equal(p.javaScript, '6*7');
@@ -164,8 +164,8 @@ if (!isMainThread && workerData?.demoHarness) {
     worker.postMessage({ type: 'run', code: example.code, context: {
       script: example, scripts: [example], files, clipboard,
       nativeSyncUrl: 'https://fixture.invalid/native-sync', nativeRuntime: true,
-      device: { name: 'Fixture Phone', model: 'Fixture Pixel', systemName: 'Android', locale: 'zh-CN', screenSize: { width: 412, height: 915 }, screenScale: 2, batteryLevel: .75, isCharging: true },
-      args: { widgetParameter: '测试实例参数' }, ...options.context
+      device: { name: 'Fixture Phone', model: 'Fixture Pixel', systemName: 'Android', locale: 'ru-RU', screenSize: { width: 412, height: 915 }, screenScale: 2, batteryLevel: .75, isCharging: true },
+      args: { widgetParameter: 'Параметр тестового виджета' }, ...options.context
     } });
     let timeout;
     try {
@@ -195,22 +195,22 @@ if (!isMainThread && workerData?.demoHarness) {
     assert.equal(result.messages.filter(message => message.type === 'log' && message.level === 'error').length, 0);
     const output = logs(result), widgets = result.messages.filter(message => message.type === 'widget');
     switch (example.id) {
-      case 'example-hello': assert.deepEqual(output, [['你好，测试者！'], ['你的第一个 JavaScript 脚本运行成功。']]); break;
+      case 'example-hello': assert.deepEqual(output, [['Привет, Тестировщик!'], ['Ваш первый сценарий JavaScript успешно выполнен.']]); break;
       case 'example-device':
         assert.deepEqual(result.syncOperations.map(item => item.action), ['device.battery', 'device.battery', 'date.format']);
-        assert.equal(widgets.length, 2); assert.equal(widgets[0].tree.children[0].text, '我的 Android');
-        assert.match(widgets[0].tree.children[4].text, /75%.*充电中/); assert.equal(widgets[0].tree.children[6].text, '更新于 10-10 12:34'); break;
+        assert.equal(widgets.length, 2); assert.equal(widgets[0].tree.children[0].text, 'Мой Android');
+        assert.match(widgets[0].tree.children[4].text, /75%.*заряжается/); assert.equal(widgets[0].tree.children[6].text, 'Обновлено: 10-10 12:34'); break;
       case 'example-notes': assert.equal(result.files['/documents/my-note.txt'].text, noteText); assert.equal(output[1][0], noteText); break;
       case 'example-request':
-        assert.deepEqual(output, [['HTTP 状态：200'], ['任务：fixture todo'], ['完成状态：待完成']]);
+        assert.deepEqual(output, [['Статус HTTP: 200'], ['Задача: fixture todo'], ['Состояние: Не выполнено']]);
         assert.deepEqual(JSON.parse(result.messages.find(message => message.type === 'preview').value), networkTodo); break;
-      case 'example-clipboard': assert.equal(result.clipboard, '第一段\n\n第二段'); assert.equal(output[1][0], result.clipboard); break;
+      case 'example-clipboard': assert.equal(result.clipboard, 'Первая строка\n\nВторая строка'); assert.equal(output[1][0], result.clipboard); break;
       case 'example-date':
         assert.deepEqual(result.syncOperations.map(item => item.action), ['date.format']);
-        assert.equal(widgets.length, 2); assert.equal(widgets[0].tree.children[0].text, '今天也，慢慢来。');
-        assert.equal(widgets[0].tree.children[2].text, '10月10日 星期六'); break;
-      case 'example-module': assert.equal(output[0][0], '你好，Android！'); assert.match(result.files['/documents/greeting-tools.js'].text, /module\.exports/); break;
-      case 'example-notification': assert.equal(result.notifications.length, 1); assert.equal(result.notifications[0].triggerDate, undefined); assert.deepEqual(output, [['通知已发送。']]); break;
+        assert.equal(widgets.length, 2); assert.equal(widgets[0].tree.children[0].text, 'И сегодня не спешите.');
+        assert.equal(widgets[0].tree.children[2].text, '10 октября, суббота'); break;
+      case 'example-module': assert.equal(output[0][0], 'Привет, Android!'); assert.match(result.files['/documents/greeting-tools.js'].text, /module\.exports/); break;
+      case 'example-notification': assert.equal(result.notifications.length, 1); assert.equal(result.notifications[0].triggerDate, undefined); assert.deepEqual(output, [['Уведомление отправлено.']]); break;
       case 'example-graphics': {
         assert.deepEqual(result.syncOperations.map(item => item.action), ['graphics.render']);
         const preview = result.messages.find(message => message.type === 'preview'); assert.equal(preview.format, 'image');
@@ -230,17 +230,17 @@ if (!isMainThread && workerData?.demoHarness) {
       }
       case 'example-gradient':
         assert.equal(widgets.length, 2); assert.deepEqual(widgets[0].tree.backgroundGradient.colors, ['#5A5DE8', '#23A8BA']);
-        assert.equal(widgets[0].tree.children[0].text, '测试实例参数'); assert.equal(widgets[0].tree.children[2].dateStyle, 'time'); break;
-      case 'example-xml': assert.deepEqual(output, [['items', {}], ['item', { id: '1' }], ['你好'], [true]]); break;
-      case 'example-table': assert.deepEqual(output, [['已选择：读一页书']]); break;
-      case 'example-html': assert.deepEqual(output, [['计算结果', 42]]); break;
+        assert.equal(widgets[0].tree.children[0].text, 'Параметр тестового виджета'); assert.equal(widgets[0].tree.children[2].dateStyle, 'time'); break;
+      case 'example-xml': assert.deepEqual(output, [['items', {}], ['item', { id: '1' }], ['Привет'], [true]]); break;
+      case 'example-table': assert.deepEqual(output, [['Выбрано: Прочитать одну страницу']]); break;
+      case 'example-html': assert.deepEqual(output, [['Результат вычисления', 42]]); break;
       case 'example-triggers':
         assert.equal(result.notifications.length, 2); assert.equal(result.notifications[0].triggerDate, undefined);
         assert.ok(result.notifications[1].triggerDate - Date.now() > 115000); assert.ok(result.notifications[1].triggerDate - Date.now() <= 120000);
         assert.equal(output[0][1], result.notifications[1].identifier); break;
       case 'example-location-read': assert.deepEqual(output, [[30.25, 120.25]]); break;
-      case 'example-counts-read': assert.deepEqual(output, [['日历账户数量', 1], ['今天的事件数量', 1], ['联系人数量', 1]]); break;
-      case 'example-widget-parameter': assert.equal(widgets[0].tree.children[0].text, '测试实例参数'); break;
+      case 'example-counts-read': assert.deepEqual(output, [['Количество календарей', 1], ['Количество событий на сегодня', 1], ['Количество контактов', 1]]); break;
+      case 'example-widget-parameter': assert.equal(widgets[0].tree.children[0].text, 'Параметр тестового виджета'); break;
       case 'example-self-read':
         assert.deepEqual(output, [['文件路径', '/documents/' + example.name + '.js'], ['行数', example.code.split('\n').length], ['字符数', example.code.length]]); break;
       case 'example-shortcut-uri':
@@ -256,7 +256,7 @@ if (!isMainThread && workerData?.demoHarness) {
     const cancelled = await runExample(example, { files: initial.files, cancelAlert: true });
     assert.equal(cancelled.end.type, 'done'); assert.deepEqual(actions(cancelled), ['alert']);
     assert.equal(cancelled.files['/documents/my-note.txt'].text, noteText);
-    assert.deepEqual(logs(cancelled), [['已取消，原来的笔记仍然保留。']]);
+    assert.deepEqual(logs(cancelled), [['Действие отменено. Предыдущая заметка сохранена.']]);
   });
   test('an Alert host failure surfaces instead of a false demo success', async () => {
     const result = await runExample(byId('example-notes'), { rejectAction: 'alert' });
@@ -270,7 +270,7 @@ if (!isMainThread && workerData?.demoHarness) {
   });
   test('hello cancellation and widget background mode settle without extra effects', async () => {
     const hello = await runExample(byId('example-hello'), { cancelAlert: true });
-    assert.equal(hello.end.type, 'done'); assert.deepEqual(logs(hello), [['随时欢迎回来。']]);
+    assert.equal(hello.end.type, 'done'); assert.deepEqual(logs(hello), [['Возвращайтесь в любое время.']]);
     const widget = await runExample(byId('example-widget-parameter'), { context: { config: { runsInWidget: true, widgetId: 17, widgetFamily: 'small' } } });
     assert.equal(widget.end.type, 'done'); assert.equal(widget.messages.filter(message => message.type === 'widget').length, 1);
     assert.equal(widget.operations[0].payload.targetWidgetId, 17); assert.equal(widget.operations[0].payload.family, 'small');
