@@ -45,7 +45,7 @@ test('image composition, decoded size, PNG/JPEG transcode and transparent JPEG m
   assert.throws(() => run(`Image.fromData(Data.fromString('invalid'))`), /2048|image|Image/); assert.throws(() => run(`Data.fromJPEG(im,2)`), /quality/);
 });
 test('Multiline text and alignment produce visible clipped glyphs', async () => {
-  const run = environment({ locale: 'ru-RU' }); const image = run(`var d=new DrawContext();d.opaque=false;d.size=new Size(120,80);d.setFont(Font.boldSystemFont(20));d.setTextColor(Color.white());d.setTextAlignedCenter();d.drawTextInRect('SCRIPTABLE\\nANDROID',new Rect(20,0,80,70));d.getImage();`);
+  const run = environment({ locale: 'ru-RU' }); const image = run(`var d=new DrawContext();d.opaque=false;d.size=new Size(120,80);d.setFont(Font.boldSystemFont(20));d.setTextColor(Color.white());d.setTextAlignedCenter();d.drawTextInRect('Русский текст\\nAndroid',new Rect(20,0,80,70));d.getImage();`);
   const p = await pixels(image); let lit = 0; for (let i = 3; i < p.all.length; i += 4) if (p.all[i]) lit++; assert.ok(lit > 200); for (let y = 0; y < 80; y++) { assert.equal(p.at(0, y)[3], 0); assert.equal(p.at(119, y)[3], 0); }
 });
 test('original semantic symbols have real images, distinct icons and font/weight sizing', async () => {
