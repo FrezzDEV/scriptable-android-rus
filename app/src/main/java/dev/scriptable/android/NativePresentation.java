@@ -248,7 +248,7 @@ final class NativePresentation {
         Dialog dialog = new Dialog(activity); dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         LinearLayout container = new LinearLayout(activity); container.setOrientation(LinearLayout.VERTICAL); container.setBackgroundColor(android.graphics.Color.WHITE);
         LinearLayout toolbar = new LinearLayout(activity); toolbar.setGravity(Gravity.END | Gravity.CENTER_VERTICAL); toolbar.setPadding(dp(8), dp(4), dp(8), dp(4));
-        Button done = new Button(activity); done.setText("完成"); done.setOnClickListener(view -> dialog.dismiss()); toolbar.addView(done);
+        Button done = new Button(activity); done.setText("Готово"); done.setOnClickListener(view -> dialog.dismiss()); toolbar.addView(done);
         container.addView(toolbar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         container.addView(content, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         dialog.setContentView(container); dialog.setOnDismissListener(view -> dismissed.run()); dialog.show();
