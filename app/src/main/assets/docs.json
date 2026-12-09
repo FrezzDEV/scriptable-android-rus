@@ -2,8 +2,8 @@
   {
     "name": "Alert",
     "type": "alert",
-    "description": "原生弹窗、按钮与可配置输入框",
-    "detail": "使用 Alert 完成原生弹窗、按钮与可配置输入框。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Нативные диалоговые окна, кнопки и настраиваемые поля ввода",
+    "detail": "Используйте Alert для следующей задачи: нативные диалоговые окна, кнопки и настраиваемые поля ввода. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "title",
       "message",
@@ -18,15 +18,15 @@
       "-presentAlert",
       "-presentSheet"
     ],
-    "code": "const a=new Alert(); a.title='输入';\nconst field=a.addTextField('名字','朋友');\nfield.setDefaultKeyboard(); a.addAction('确认');\nif(await a.presentAlert()===0) console.log(field.text);",
-    "limit": "Android 原生弹窗；最多 12 个操作和 8 个输入框。输入框适用于 presentAlert，presentSheet 不接受输入框。",
+    "code": "const a=new Alert(); a.title='ввод';\nconst field=a.addTextField('имя','朋友');\nfield.setDefaultKeyboard(); a.addAction('Подтвердить');\nif(await a.presentAlert()===0) console.log(field.text);",
+    "limit": "Нативное диалоговое окно Android: не более 12 действий и 8 полей ввода. Поля доступны для presentAlert; presentSheet не поддерживает поля ввода.",
     "source": "https://docs.scriptable.app/alert/"
   },
   {
     "name": "args",
     "type": "args",
-    "description": "读取脚本、通知与小组件调用参数",
-    "detail": "使用 args 完成读取脚本、通知与小组件调用参数。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Параметры вызова сценариев, уведомлений и виджетов",
+    "detail": "Используйте args для следующей задачи: параметры вызова сценариев, уведомлений и виджетов. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "length",
       "all",
@@ -41,14 +41,14 @@
       "notification"
     ],
     "code": "console.log(args.queryParameters);\nconsole.log(args.widgetParameter);\nconsole.log(args.shortcutParameter);",
-    "limit": "读取本次调用参数；Siri 输入在 Android 通过快捷入口或运行链接参数适配。",
+    "limit": "Параметры текущего вызова. Ввод Siri адаптирован под Android через ярлыки и параметры ссылок запуска.",
     "source": "https://docs.scriptable.app/args/"
   },
   {
     "name": "Calendar",
     "type": "calendar",
-    "description": "读取和管理 Android 日历账户",
-    "detail": "使用 Calendar 完成读取和管理 Android 日历账户。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Чтение календарей Android и управление ими",
+    "detail": "Используйте Calendar для следующей задачи: чтение календарей android и управление ими. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "identifier",
       "title",
@@ -68,15 +68,15 @@
       "+defaultForEvents",
       "+presentPicker"
     ],
-    "code": "const calendars=await Calendar.forEvents();\nconsole.log('日历数量',calendars.length);",
-    "limit": "需要系统日历读取或写入权限；可用账户取决于设备上安装和登录的日历服务。",
+    "code": "const calendars=await Calendar.forEvents();\nconsole.log('Количество календарей',calendars.length);",
+    "limit": "Требуется системное разрешение на чтение или запись календарей. Доступность учётных записей зависит от установленных и настроенных календарных служб.",
     "source": "https://docs.scriptable.app/calendar/"
   },
   {
     "name": "CalendarEvent",
     "type": "calendarevent",
-    "description": "查询日程、编辑事件与重复规则",
-    "detail": "使用 CalendarEvent 完成查询日程、编辑事件与重复规则。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Поиск событий, редактирование и правила повторения",
+    "detail": "Используйте CalendarEvent для следующей задачи: поиск событий, редактирование и правила повторения. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "identifier",
       "title",
@@ -104,30 +104,30 @@
       "+lastWeek",
       "+between"
     ],
-    "code": "const events=await CalendarEvent.today();\nconsole.log('今天的事件数量',events.length);",
-    "limit": "需要系统日历权限；写入、删除和编辑会修改日历，查询示例只统计数量。",
+    "code": "const events=await CalendarEvent.today();\nconsole.log('Количество событий на сегодня',events.length);",
+    "limit": "Требуется разрешение на работу с календарём Android. Создание, удаление и редактирование изменяют календарь; демонстрационный пример только подсчитывает события.",
     "source": "https://docs.scriptable.app/calendarevent/"
   },
   {
     "name": "CallbackURL",
     "type": "callbackurl",
-    "description": "打开应用并等待带令牌的回调",
-    "detail": "使用 CallbackURL 完成打开应用并等待带令牌的回调。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Запуск приложений и ожидание обратного вызова с токеном",
+    "detail": "Используйте CallbackURL для следующей задачи: запуск приложений и ожидание обратного вызова с токеном. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "-new CallbackURL",
       "-addParameter",
       "-open",
       "-getURL"
     ],
-    "code": "const callback=new CallbackURL('myapp://action');\ncallback.addParameter('mode','example');\nconsole.log(callback.getURL());\n// 确认目标应用后再调用 await callback.open()。",
-    "limit": "目标应用必须支持 x-callback-url；使用会话令牌验证回调，最长等待两分钟。",
+    "code": "const callback=new CallbackURL('myapp://action');\ncallback.addParameter('mode','example');\nconsole.log(callback.getURL());\n// Подтвердить目标应用后再调用 await callback.open()。",
+    "limit": "Целевое приложение должно поддерживать x-callback-url. Для проверки обратного вызова используется токен сеанса; максимальное время ожидания — две минуты.",
     "source": "https://docs.scriptable.app/callbackurl/"
   },
   {
     "name": "Color",
     "type": "color",
-    "description": "颜色、透明度与系统外观配色",
-    "detail": "使用 Color 完成颜色、透明度与系统外观配色。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Цвета, прозрачность и системные цветовые схемы",
+    "detail": "Используйте Color для следующей задачи: цвета, прозрачность и системные цветовые схемы. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "hex",
       "red",
@@ -153,14 +153,14 @@
       "+dynamic"
     ],
     "code": "const color=Color.dynamic(Color.white(),Color.black());\nconsole.log(color.hex,color.alpha);",
-    "limit": "在脚本隔离运行器中使用此类型；成员列表保留属性、实例方法和静态方法的区别。",
+    "limit": "Тип доступен в изолированной среде выполнения сценариев. В списке элементов отдельно указаны свойства, методы экземпляра и статические методы.",
     "source": "https://docs.scriptable.app/color/"
   },
   {
     "name": "config",
     "type": "config",
-    "description": "识别前台、小组件与快捷入口环境",
-    "detail": "使用 config 完成识别前台、小组件与快捷入口环境。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Определение режима: приложение, виджет или ярлык",
+    "detail": "Используйте config для следующей задачи: определение режима: приложение, виджет или ярлык. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "runsInApp",
       "runsInActionExtension",
@@ -172,29 +172,29 @@
       "widgetFamily"
     ],
     "code": "console.log(config.runsInApp,config.runsInWidget);\nconsole.log(config.widgetFamily);",
-    "limit": "在脚本隔离运行器中使用此类型；成员列表保留属性、实例方法和静态方法的区别。",
+    "limit": "Тип доступен в изолированной среде выполнения сценариев. В списке элементов отдельно указаны свойства, методы экземпляра и статические методы.",
     "source": "https://docs.scriptable.app/config/"
   },
   {
     "name": "console",
     "type": "console",
-    "description": "输出日志、警告和错误信息",
-    "detail": "使用 console 完成输出日志、警告和错误信息。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Вывод сообщений, предупреждений и ошибок",
+    "detail": "Используйте console для следующей задачи: вывод сообщений, предупреждений и ошибок. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "+log",
       "+warn",
       "+error",
       "+logError"
     ],
-    "code": "console.log('普通输出');\nconsole.warn('示例警告');\nconsole.logError('示例错误日志');",
-    "limit": "在脚本隔离运行器中使用此类型；成员列表保留属性、实例方法和静态方法的区别。",
+    "code": "console.log('Обычный вывод');\nconsole.warn('Пример предупреждения');\nconsole.logError('Пример сообщения об ошибке');",
+    "limit": "Тип доступен в изолированной среде выполнения сценариев. В списке элементов отдельно указаны свойства, методы экземпляра и статические методы.",
     "source": "https://docs.scriptable.app/console/"
   },
   {
     "name": "Contact",
     "type": "contact",
-    "description": "查询、编辑与批量提交联系人",
-    "detail": "使用 Contact 完成查询、编辑与批量提交联系人。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Поиск, редактирование и пакетное сохранение контактов",
+    "detail": "Используйте Contact для следующей задачи: поиск, редактирование и пакетное сохранение контактов. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "identifier",
       "namePrefix",
@@ -239,15 +239,15 @@
       "+delete",
       "+persistChanges"
     ],
-    "code": "const contacts=await Contact.all();\nconsole.log('联系人数量',contacts.length);",
-    "limit": "读取需要联系人权限；add/update/delete 暂存，persistChanges 才实际提交。",
+    "code": "const contacts=await Contact.all();\nconsole.log('Количество контактов',contacts.length);",
+    "limit": "Для чтения требуется разрешение на доступ к контактам. add/update/delete подготавливают изменения; фактическая запись выполняется только через persistChanges.",
     "source": "https://docs.scriptable.app/contact/"
   },
   {
     "name": "ContactsContainer",
     "type": "contactscontainer",
-    "description": "读取联系人账户与默认容器",
-    "detail": "使用 ContactsContainer 完成读取联系人账户与默认容器。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Список учётных записей и контейнеров контактов",
+    "detail": "Используйте ContactsContainer для следующей задачи: список учётных записей и контейнеров контактов. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "identifier",
       "name",
@@ -256,14 +256,14 @@
       "+withIdentifier"
     ],
     "code": "console.log((await ContactsContainer.all()).length);",
-    "limit": "容器取决于系统联系人账户和可用存储；需要联系人权限。",
+    "limit": "Содержимое зависит от системных учётных записей контактов и доступного хранилища. Требуется разрешение на доступ к контактам.",
     "source": "https://docs.scriptable.app/contactscontainer/"
   },
   {
     "name": "ContactsGroup",
     "type": "contactsgroup",
-    "description": "管理联系人分组及成员",
-    "detail": "使用 ContactsGroup 完成管理联系人分组及成员。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Управление группами контактов и их участниками",
+    "detail": "Используйте ContactsGroup для следующей задачи: управление группами контактов и их участниками. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "identifier",
       "name",
@@ -276,14 +276,14 @@
       "+delete"
     ],
     "code": "console.log((await ContactsGroup.all()).length);",
-    "limit": "需要联系人权限；系统账户提供的分组可能不可修改。",
+    "limit": "Требуется разрешение на работу с контактами. Группы системных учётных записей могут быть недоступны для изменения.",
     "source": "https://docs.scriptable.app/contactsgroup/"
   },
   {
     "name": "Data",
     "type": "data",
-    "description": "字节、UTF-8、Base64 与真实图片转码",
-    "detail": "使用 Data 完成字节、UTF-8、Base64 与真实图片转码。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Байты, UTF-8, Base64 и преобразование изображений",
+    "detail": "Используйте Data для следующей задачи: байты, utf-8, base64 и преобразование изображений. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "+fromString",
       "+fromFile",
@@ -296,14 +296,14 @@
       "-getBytes"
     ],
     "code": "const bytes=Data.fromBytes([65,66,67]);\nconsole.log(bytes.toRawString(),bytes.toBase64String());",
-    "limit": "图片采用真实 PNG/JPEG 转码。图像最长边 2048 像素、约 4 百万像素；编码图像上限 8 MB。",
+    "limit": "Изображения преобразуются в настоящие PNG/JPEG. Максимальная сторона — 2048 пикселей, около 4 млн пикселей; предел размера закодированного изображения — 8 МБ.",
     "source": "https://docs.scriptable.app/data/"
   },
   {
     "name": "DateFormatter",
     "type": "dateformatter",
-    "description": "本地化日期格式化与反向解析",
-    "detail": "使用 DateFormatter 完成本地化日期格式化与反向解析。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Локализованное форматирование и разбор дат",
+    "detail": "Используйте DateFormatter для следующей задачи: локализованное форматирование и разбор дат. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "dateFormat",
       "locale",
@@ -322,14 +322,14 @@
       "-useFullTimeStyle"
     ],
     "code": "const f=new DateFormatter(); f.locale='zh-CN';\nf.dateFormat='yyyy-MM-dd HH:mm';\nconsole.log(f.string(new Date()));\nconsole.log(f.date('2026-10-09 10:30'));",
-    "limit": "Android 使用原生 ICU 格式与解析；浏览器预览支持常用格式。字体、语言与日历表现随系统而异。",
+    "limit": "Android использует нативные форматы и разбор ICU; браузерный предпросмотр поддерживает распространённые форматы. Отображение зависит от шрифта, языка и календаря системы.",
     "source": "https://docs.scriptable.app/dateformatter/"
   },
   {
     "name": "DatePicker",
     "type": "datepicker",
-    "description": "Android 日期、时间与倒计时选择器",
-    "detail": "使用 DatePicker 完成Android 日期、时间与倒计时选择器。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Системные средства выбора даты, времени и длительности Android",
+    "detail": "Используйте DatePicker для следующей задачи: системные средства выбора даты, времени и длительности android. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "minimumDate",
       "maximumDate",
@@ -343,14 +343,14 @@
       "-pickCountdownDuration"
     ],
     "code": "const p=new DatePicker(); p.initialDate=new Date();\nconsole.log(await p.pickDateAndTime());",
-    "limit": "使用 Android 日期与时间选择器；倒计时按时长适配，并遵守最小、最大日期和分钟间隔。",
+    "limit": "Используются системные средства выбора даты и времени Android. Выбор длительности адаптирован под заданный интервал и учитывает минимальную/максимальную дату и шаг минут.",
     "source": "https://docs.scriptable.app/datepicker/"
   },
   {
     "name": "Device",
     "type": "device",
-    "description": "读取屏幕、电池、语言和设备状态",
-    "detail": "使用 Device 完成读取屏幕、电池、语言和设备状态。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Сведения об экране, аккумуляторе, языке и состоянии устройства",
+    "detail": "Используйте Device для следующей задачи: сведения об экране, аккумуляторе, языке и состоянии устройства. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "+name",
       "+systemName",
@@ -380,26 +380,26 @@
       "+setScreenBrightness"
     ],
     "code": "console.log(Device.model(),Device.systemVersion());\nconsole.log(Device.screenSize(),Device.batteryLevel());",
-    "limit": "基础信息和原生传感器数据取决于设备。部分状态通过即时接口读取，无法提供的硬件值会明确报错。",
+    "limit": "Основные сведения и данные нативных датчиков зависят от устройства. Недоступные аппаратные показатели вызывают явную ошибку.",
     "source": "https://docs.scriptable.app/device/"
   },
   {
     "name": "Dictation",
     "type": "dictation",
-    "description": "调用系统语音识别获取文字",
-    "detail": "使用 Dictation 完成调用系统语音识别获取文字。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Преобразование речи в текст с помощью системного распознавания",
+    "detail": "Используйте Dictation для следующей задачи: преобразование речи в текст с помощью системного распознавания. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "+start"
     ],
     "code": "const text=await Dictation.start();\nconsole.log(text);",
-    "limit": "需要麦克风权限及系统语音识别服务；是否联网由所选识别服务决定。",
+    "limit": "Требуется разрешение на микрофон и системная служба распознавания речи. Использование сети зависит от выбранной службы.",
     "source": "https://docs.scriptable.app/dictation/"
   },
   {
     "name": "DocumentPicker",
     "type": "documentpicker",
-    "description": "系统文件选择、导入与导出",
-    "detail": "使用 DocumentPicker 完成系统文件选择、导入与导出。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Системный выбор файлов, импорт и экспорт",
+    "detail": "Используйте DocumentPicker для следующей задачи: системный выбор файлов, импорт и экспорт. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "+open",
       "+openFile",
@@ -410,14 +410,14 @@
       "+exportData"
     ],
     "code": "const path=await DocumentPicker.openFile();\nconsole.log(path);",
-    "limit": "使用 Android 系统文件选择器；选中内容导入应用存储，导出由系统选择目标位置。",
+    "limit": "Используется системный выбор файлов Android. Выбранные элементы импортируются в хранилище приложения, экспорт позволяет выбрать расположение через систему.",
     "source": "https://docs.scriptable.app/documentpicker/"
   },
   {
     "name": "DrawContext",
     "type": "drawcontext",
-    "description": "在原生画布绘制文字、图形与图片",
-    "detail": "使用 DrawContext 完成在原生画布绘制文字、图形与图片。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Рисование текста, фигур и изображений на нативном холсте",
+    "detail": "Используйте DrawContext для следующей задачи: рисование текста, фигур и изображений на нативном холсте. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "size",
       "respectScreenScale",
@@ -448,14 +448,14 @@
       "-setTextAlignedRight"
     ],
     "code": "const d=new DrawContext(); d.size=new Size(160,100);\nd.opaque=false; d.setFillColor(Color.blue());\nd.fillEllipse(new Rect(20,10,120,80));\nawait QuickLook.present(d.getImage());",
-    "limit": "同步生成真实 PNG；最大 2048 像素单边、约 4 百万像素，最多 10000 次绘图操作，PNG 上限 8 MB。",
+    "limit": "Создаётся настоящее PNG синхронно. Максимальная сторона — 2048 пикселей, около 4 млн пикселей; не более 10 000 операций рисования, размер PNG — до 8 МБ.",
     "source": "https://docs.scriptable.app/drawcontext/"
   },
   {
     "name": "FileManager",
     "type": "filemanager",
-    "description": "应用文件、脚本镜像、标签与云目录",
-    "detail": "使用 FileManager 完成应用文件、脚本镜像、标签与云目录。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Файлы приложения, копии сценариев, метки и облачные папки",
+    "detail": "Используйте FileManager для следующей задачи: файлы приложения, копии сценариев, метки и облачные папки. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "+local",
       "+iCloud",
@@ -498,14 +498,14 @@
       "-allFileBookmarks"
     ],
     "code": "const fm=FileManager.local();\nconst path=fm.joinPath(fm.documentsDirectory(),Script.name()+'.js');\nconsole.log(fm.readString(path).length);",
-    "limit": "单脚本 1 MB，脚本库和文件快照各自受 16 MB 边界约束。documents 中的脚本 .js 是库镜像，写入可更新脚本；iCloud 写法映射已连接的 Android SAF 云目录，不连接 Apple iCloud。",
+    "limit": "Размер одного сценария — до 1 МБ; библиотека сценариев и снимки файлов ограничены 16 МБ каждый. Файлы .js в documents являются копиями сценариев, и их запись может обновить сценарий. Запись iCloud сопоставляется с подключённой папкой Android SAF и не подключает Apple iCloud.",
     "source": "https://docs.scriptable.app/filemanager/"
   },
   {
     "name": "Font",
     "type": "font",
-    "description": "系统、等宽、圆角字体与所有字重",
-    "detail": "使用 Font 完成系统、等宽、圆角字体与所有字重。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Системные, моноширинные и скруглённые шрифты и начертания",
+    "detail": "Используйте Font для следующей задачи: системные, моноширинные и скруглённые шрифты и начертания. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "-new Font",
       "+largeTitle",
@@ -550,55 +550,55 @@
       "+blackRoundedSystemFont"
     ],
     "code": "console.log(Font.boldRoundedSystemFont(20));\nconsole.log(Font.lightMonospacedSystemFont(14));",
-    "limit": "采用 Android 字体和平台等价字重；圆角字体不存在时使用系统字体回退。",
+    "limit": "Используются шрифты Android и эквивалентные системные начертания. Если скруглённый шрифт недоступен, применяется системный шрифт.",
     "source": "https://docs.scriptable.app/font/"
   },
   {
     "name": "Image",
     "type": "image",
-    "description": "读取图片数据与真实像素尺寸",
-    "detail": "使用 Image 完成读取图片数据与真实像素尺寸。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Чтение данных изображения и фактических размеров пикселей",
+    "detail": "Используйте Image для следующей задачи: чтение данных изображения и фактических размеров пикселей. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "size",
       "+fromFile",
       "+fromData"
     ],
     "code": "const symbol=SFSymbol.named('sun.max.fill');\nconst image=symbol.image; console.log(image.size);\nawait QuickLook.present(image);",
-    "limit": "大小来自真实图片解码；同步图像处理限制为单边 2048 像素、约 4 百万像素。",
+    "limit": "Размеры считываются после реального декодирования изображения. Синхронная обработка ограничена 2048 пикселями по стороне и примерно 4 млн пикселей.",
     "source": "https://docs.scriptable.app/image/"
   },
   {
     "name": "importModule",
     "type": "importmodule",
-    "description": "在脚本库和 documents 中加载模块",
-    "detail": "使用 importModule 完成在脚本库和 documents 中加载模块。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Загрузка модулей из библиотеки сценариев и documents",
+    "detail": "Используйте importModule для следующей задачи: загрузка модулей из библиотеки сценариев и documents. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "Parameters"
     ],
-    "code": "// 将名为工具的脚本设为 module.exports={double:x=>x*2}。\nconst tools=importModule('工具');\nconsole.log(tools.double(21));",
-    "limit": "同步 CommonJS；支持 module.exports 与运行内缓存。模块不支持顶层 await、npm 自动安装或 ESM import/export。",
+    "code": "// В сценарии с именем tools задайте module.exports={double:x=>x*2}.\nconst tools=importModule('tools');\nconsole.log(tools.double(21));",
+    "limit": "Синхронный CommonJS. Поддерживаются module.exports и кэширование во время выполнения. Верхнеуровневый await, автоматическая установка npm и ESM import/export не поддерживаются.",
     "source": "https://docs.scriptable.app/importmodule/"
   },
   {
     "name": "Keychain",
     "type": "keychain",
-    "description": "保存应用共享的加密文字键值",
-    "detail": "使用 Keychain 完成保存应用共享的加密文字键值。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Защищённое хранение общих для приложения текстовых значений",
+    "detail": "Используйте Keychain для следующей задачи: защищённое хранение общих для приложения текстовых значений. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "+contains",
       "+set",
       "+get",
       "+remove"
     ],
-    "code": "console.log(Keychain.contains(Script.name()+':example'));\n// 使用 set/get/remove 保存自己的文字键值。",
-    "limit": "Android Keystore 加密保存应用共享的文字键空间；给键名添加脚本前缀可避免覆盖。",
+    "code": "console.log(Keychain.contains(Script.name()+':example'));\n// Используйте set/get/remove для хранения собственных текстовых значений.",
+    "limit": "Текстовые значения хранятся в общем для приложения пространстве ключей с шифрованием Android Keystore. Добавляйте префикс сценария к имени ключа, чтобы избежать перезаписи.",
     "source": "https://docs.scriptable.app/keychain/"
   },
   {
     "name": "LinearGradient",
     "type": "lineargradient",
-    "description": "为小组件设置线性渐变",
-    "detail": "使用 LinearGradient 完成为小组件设置线性渐变。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Линейные градиенты для виджетов",
+    "detail": "Используйте LinearGradient для следующей задачи: линейные градиенты для виджетов. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "colors",
       "locations",
@@ -606,15 +606,15 @@
       "endPoint",
       "-new LinearGradient"
     ],
-    "code": "const g=new LinearGradient();\ng.colors=[new Color('5A5DE8'),new Color('23A8BA')];\ng.locations=[0,1]; g.startPoint=new Point(0,0);g.endPoint=new Point(1,1);\nconst w=new ListWidget();w.backgroundGradient=g;\nw.addText('渐变').textColor=Color.white();await w.presentMedium();",
-    "limit": "在脚本隔离运行器中使用此类型；成员列表保留属性、实例方法和静态方法的区别。",
+    "code": "const g=new LinearGradient();\ng.colors=[new Color('5A5DE8'),new Color('23A8BA')];\ng.locations=[0,1]; g.startPoint=new Point(0,0);g.endPoint=new Point(1,1);\nconst w=new ListWidget();w.backgroundGradient=g;\nw.addText('Градиент').textColor=Color.white();await w.presentMedium();",
+    "limit": "Тип доступен в изолированной среде выполнения сценариев. В списке элементов отдельно указаны свойства, методы экземпляра и статические методы.",
     "source": "https://docs.scriptable.app/lineargradient/"
   },
   {
     "name": "ListWidget",
     "type": "listwidget",
-    "description": "创建和预览独立桌面小组件",
-    "detail": "使用 ListWidget 完成创建和预览独立桌面小组件。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Создание и предпросмотр отдельных виджетов рабочего стола",
+    "detail": "Используйте ListWidget для следующей задачи: создание и предпросмотр отдельных виджетов рабочего стола. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "backgroundColor",
       "backgroundImage",
@@ -639,15 +639,15 @@
       "-presentAccessoryCircular",
       "-presentAccessoryRectangular"
     ],
-    "code": "const w=new ListWidget();\nw.addText(args.widgetParameter||'我的组件');\nw.refreshAfterDate=new Date(Date.now()+30*60*1000);\nScript.setWidget(w); await w.presentMedium();",
-    "limit": "每个主屏幕实例可设置独立脚本、参数和刷新。系统后台调度可能延后；组件运行最多 60 秒，90 秒看门狗。锁屏 family 使用 Android 适配外观。",
+    "code": "const w=new ListWidget();\nw.addText(args.widgetParameter||'Мой виджет');\nw.refreshAfterDate=new Date(Date.now()+30*60*1000);\nScript.setWidget(w); await w.presentMedium();",
+    "limit": "Для каждого виджета главного экрана можно настроить отдельный сценарий, параметры и обновление. Система может задерживать фоновые обновления. Выполнение сценария виджета ограничено 60 секундами; watchdog — 90 секунд. Форматы lock-screen адаптированы под Android.",
     "source": "https://docs.scriptable.app/listwidget/"
   },
   {
     "name": "Location",
     "type": "location",
-    "description": "取得定位并按配置进行地址查询",
-    "detail": "使用 Location 完成取得定位并按配置进行地址查询。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Получение координат и геокодирование при заданной конфигурации",
+    "detail": "Используйте Location для следующей задачи: получение координат и геокодирование при заданной конфигурации. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "+current",
       "+setAccuracyToBest",
@@ -658,14 +658,14 @@
       "+reverseGeocode"
     ],
     "code": "Location.setAccuracyToHundredMeters();\nconst location=await Location.current();\nconsole.log(location.latitude,location.longitude);",
-    "limit": "前台定位需要权限。reverseGeocode 仅使用用户明确配置的可选地址服务，没有默认公共供应商；不会自动把坐标发送到第三方。",
+    "limit": "Для определения местоположения в активном приложении требуется разрешение. reverseGeocode использует только необязательный сервис адресов, явно настроенный пользователем; координаты не отправляются стороннему поставщику автоматически.",
     "source": "https://docs.scriptable.app/location/"
   },
   {
     "name": "Mail",
     "type": "mail",
-    "description": "使用已安装邮件应用打开撰写界面",
-    "detail": "使用 Mail 完成使用已安装邮件应用打开撰写界面。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Открытие окна создания письма в установленном почтовом приложении",
+    "detail": "Используйте Mail для следующей задачи: открытие окна создания письма в установленном почтовом приложении. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "toRecipients",
       "ccRecipients",
@@ -680,15 +680,15 @@
       "-addFileAttachment",
       "-addDataAttachment"
     ],
-    "code": "const mail=new Mail(); mail.subject='示例主题';\nmail.body='邮件内容';\n// 设置收件人后，手动调用 await mail.send() 打开撰写界面。\nconsole.log(mail.subject);",
-    "limit": "打开外部邮件应用撰写界面，发送由用户在该应用确认；附件支持取决于目标应用。",
+    "code": "const mail=new Mail(); mail.subject='Тема примера';\nmail.body='Текст письма';\n// Укажите получателей, затем вручную вызовите await mail.send(), чтобы открыть окно создания письма.\nconsole.log(mail.subject);",
+    "limit": "Открывается внешнее приложение электронной почты. Отправку подтверждает пользователь в этом приложении; поддержка вложений зависит от целевого приложения.",
     "source": "https://docs.scriptable.app/mail/"
   },
   {
     "name": "Message",
     "type": "message",
-    "description": "使用已安装短信应用打开撰写界面",
-    "detail": "使用 Message 完成使用已安装短信应用打开撰写界面。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Открытие окна создания SMS в установленном приложении сообщений",
+    "detail": "Используйте Message для следующей задачи: открытие окна создания sms в установленном приложении сообщений. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "recipients",
       "body",
@@ -698,28 +698,28 @@
       "-addFileAttachment",
       "-addDataAttachment"
     ],
-    "code": "const message=new Message();message.body='你好';\n// 设置 recipients 后，手动调用 await message.send()。\nconsole.log(message.body);",
-    "limit": "打开外部短信应用撰写界面；不在后台静默发送。附件能力取决于所选应用。",
+    "code": "const message=new Message();message.body='Привет';\n// 设置 recipients 后，手动调用 await message.send()。\nconsole.log(message.body);",
+    "limit": "Открывается внешнее приложение SMS. Фоновая скрытая отправка не выполняется. Поддержка вложений зависит от выбранного приложения.",
     "source": "https://docs.scriptable.app/message/"
   },
   {
     "name": "module",
     "type": "module",
-    "description": "CommonJS 模块导出和文件名",
-    "detail": "使用 module 完成CommonJS 模块导出和文件名。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Экспорт CommonJS-модулей и сведения о файле",
+    "detail": "Используйте module для следующей задачи: экспорт commonjs-модулей и сведения о файле. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "filename",
       "exports"
     ],
-    "code": "if(typeof module!==\"undefined\"){module.exports={double:value=>value*2};console.log(module.filename);}else{console.log(\"此脚本可作为 CommonJS 模块，由其他脚本通过 importModule 加载。\");}",
-    "limit": "module 仅在 importModule 加载的 CommonJS 模块中提供；普通脚本先保存此示例，再由其他脚本 importModule(\"module 示例\") 读取导出。",
+    "code": "if(typeof module!==\"undefined\"){module.exports={double:value=>value*2};console.log(module.filename);}else{console.log(\"此Сценарий可作为 CommonJS 模块，由其他Сценарий通过 importModule 加载。\");}",
+    "limit": "module доступен только в CommonJS-модулях, загруженных через importModule. Сначала сохраните пример, затем вызовите importModule(\"module example\") из другого сценария.",
     "source": "https://docs.scriptable.app/module/"
   },
   {
     "name": "Notification",
     "type": "notification",
-    "description": "立即、按日期、每日或每周发送通知",
-    "detail": "使用 Notification 完成立即、按日期、每日或每周发送通知。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Немедленные, запланированные, ежедневные и еженедельные уведомления",
+    "detail": "Используйте Notification для следующей задачи: немедленные, запланированные, ежедневные и еженедельные уведомления. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "identifier",
       "title",
@@ -751,15 +751,15 @@
       "+removeDelivered",
       "+resetCurrent"
     ],
-    "code": "const n=new Notification();n.title='两分钟后提醒';\nn.body='这是一次性示例通知';\nn.setTriggerDate(new Date(Date.now()+120000));\nawait n.schedule();console.log(n.identifier);",
-    "limit": "支持立即、日期、每日、每周触发和操作按钮。通知权限、精确闹钟权限及电池策略由 Android 系统管理。",
+    "code": "const n=new Notification();n.title='Напоминание через две минуты';\nn.body='Это пример одноразового уведомления';\nn.setTriggerDate(new Date(Date.now()+120000));\nawait n.schedule();console.log(n.identifier);",
+    "limit": "Поддерживаются немедленные, отложенные, ежедневные и еженедельные уведомления, а также кнопки действий. Разрешения на уведомления и точные будильники, а также ограничения батареи контролируются Android.",
     "source": "https://docs.scriptable.app/notification/"
   },
   {
     "name": "Pasteboard",
     "type": "pasteboard",
-    "description": "读写文字和图片剪贴板",
-    "detail": "使用 Pasteboard 完成读写文字和图片剪贴板。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Чтение и запись текста и изображений в буфер обмена",
+    "detail": "Используйте Pasteboard для следующей задачи: чтение и запись текста и изображений в буфер обмена. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "+copy",
       "+paste",
@@ -768,15 +768,15 @@
       "+copyImage",
       "+pasteImage"
     ],
-    "code": "console.log(Pasteboard.pasteString());\n// copyString/copyImage 写入，pasteImage 读取图片。",
-    "limit": "需要应用前台；文字与图片使用原生剪贴板，浏览器预览受剪贴板授权限制。",
+    "code": "console.log(Pasteboard.pasteString());\n// copyString/copyImage записывают данные, pasteImage читает изображение.",
+    "limit": "Требуется активное приложение. Текст и изображения используют системный буфер обмена; браузерный предпросмотр ограничен разрешениями браузера.",
     "source": "https://docs.scriptable.app/pasteboard/"
   },
   {
     "name": "Path",
     "type": "path",
-    "description": "构造线段、曲线与闭合图形路径",
-    "detail": "使用 Path 完成构造线段、曲线与闭合图形路径。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Создание путей из линий, кривых и замкнутых фигур",
+    "detail": "Используйте Path для следующей задачи: создание путей из линий, кривых и замкнутых фигур. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "-new Path",
       "-move",
@@ -791,14 +791,14 @@
       "-closeSubpath"
     ],
     "code": "const p=new Path();p.move(new Point(5,5));\np.addCurve(new Point(95,50),new Point(25,75),new Point(70,5));\nconst d=new DrawContext();d.size=new Size(100,80);d.opaque=false;\nd.addPath(p);d.setStrokeColor(Color.blue());d.setLineWidth(3);\nd.strokePath();await QuickLook.present(d.getImage());",
-    "limit": "路径段最多 10000 个。addPath 保存路径快照，填充和描边作用于最后加入的路径。",
+    "limit": "Не более 10 000 сегментов пути. addPath сохраняет копию пути; заливка и обводка применяются к последнему добавленному пути.",
     "source": "https://docs.scriptable.app/path/"
   },
   {
     "name": "Photos",
     "type": "photos",
-    "description": "选择、拍摄、读取与保存照片",
-    "detail": "使用 Photos 完成选择、拍摄、读取与保存照片。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Выбор, съёмка, чтение и сохранение фотографий",
+    "detail": "Используйте Photos для следующей задачи: выбор, съёмка, чтение и сохранение фотографий. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "+fromLibrary",
       "+fromCamera",
@@ -813,40 +813,40 @@
       "+save"
     ],
     "code": "const image=await Photos.fromLibrary();\nconsole.log(image.size);await QuickLook.present(image);",
-    "limit": "通过原生图库、相机和 MediaStore 适配；需要对应权限。图像缩放到单边 2048 像素，照片传输上限 3 MB；删除由系统确认。",
+    "limit": "Используются системная галерея, камера и MediaStore; нужны соответствующие разрешения. Изображения уменьшаются до 2048 пикселей по стороне, предел передачи фото — 3 МБ. Удаление требует подтверждения системы.",
     "source": "https://docs.scriptable.app/photos/"
   },
   {
     "name": "Point",
     "type": "point",
-    "description": "表示二维坐标点",
-    "detail": "使用 Point 完成表示二维坐标点。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Представление двумерной координатной точки",
+    "detail": "Используйте Point для следующей задачи: представление двумерной координатной точки. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "x",
       "y",
       "-new Point"
     ],
     "code": "const p=new Point(12,24);console.log(p.x,p.y);",
-    "limit": "在脚本隔离运行器中使用此类型；成员列表保留属性、实例方法和静态方法的区别。",
+    "limit": "Тип доступен в изолированной среде выполнения сценариев. В списке элементов отдельно указаны свойства, методы экземпляра и статические методы.",
     "source": "https://docs.scriptable.app/point/"
   },
   {
     "name": "QuickLook",
     "type": "quicklook",
-    "description": "全屏预览文本、图片与可识别文档",
-    "detail": "使用 QuickLook 完成全屏预览文本、图片与可识别文档。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Полноэкранный просмотр текста, изображений и поддерживаемых документов",
+    "detail": "Используйте QuickLook для следующей задачи: полноэкранный просмотр текста, изображений и поддерживаемых документов. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "+present"
     ],
-    "code": "await QuickLook.present({script:Script.name(),message:'全屏预览'},true);",
-    "limit": "文本和图片可全屏或面板预览；二进制文档根据类型交给支持的系统查看器，设备需安装适配应用。",
+    "code": "await QuickLook.present({script:Script.name(),message:'Полноэкранный предпросмотр'},true);",
+    "limit": "Текст и изображения можно просматривать на весь экран или в панели. Бинарные документы передаются подходящему системному средству просмотра; на устройстве должно быть установлено совместимое приложение.",
     "source": "https://docs.scriptable.app/quicklook/"
   },
   {
     "name": "Rect",
     "type": "rect",
-    "description": "表示矩形位置、原点与尺寸",
-    "detail": "使用 Rect 完成表示矩形位置、原点与尺寸。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Представление положения, начала координат и размеров прямоугольника",
+    "detail": "Используйте Rect для следующей задачи: представление положения, начала координат и размеров прямоугольника. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "minX",
       "minY",
@@ -861,14 +861,14 @@
       "-new Rect"
     ],
     "code": "const r=new Rect(10,20,100,60);\nconsole.log(r.origin,r.size);",
-    "limit": "在脚本隔离运行器中使用此类型；成员列表保留属性、实例方法和静态方法的区别。",
+    "limit": "Тип доступен в изолированной среде выполнения сценариев. В списке элементов отдельно указаны свойства, методы экземпляра и статические методы.",
     "source": "https://docs.scriptable.app/rect/"
   },
   {
     "name": "RecurrenceRule",
     "type": "recurrencerule",
-    "description": "创建日程或提醒的重复规则",
-    "detail": "使用 RecurrenceRule 完成创建日程或提醒的重复规则。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Правила повторения событий календаря и напоминаний",
+    "detail": "Используйте RecurrenceRule для следующей задачи: правила повторения событий календаря и напоминаний. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "+daily",
       "+dailyEndDate",
@@ -893,14 +893,14 @@
       "+complexYearlyOccurrenceCount"
     ],
     "code": "const rule=RecurrenceRule.daily(1);\nconsole.log(rule);",
-    "limit": "重复规则用于 Android 日历或应用提醒；最终调度遵守系统后台策略。",
+    "limit": "Правила повторения применяются к календарю Android или напоминаниям приложения; окончательное расписание зависит от системных ограничений фоновой работы.",
     "source": "https://docs.scriptable.app/recurrencerule/"
   },
   {
     "name": "RelativeDateTimeFormatter",
     "type": "relativedatetimeformatter",
-    "description": "显示昨天、几分钟前等相对日期",
-    "detail": "使用 RelativeDateTimeFormatter 完成显示昨天、几分钟前等相对日期。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Отображение относительных дат: вчера, несколько минут назад и т. п.",
+    "detail": "Используйте RelativeDateTimeFormatter для следующей задачи: отображение относительных дат: вчера, несколько минут назад и т. п.. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "locale",
       "-new RelativeDateTimeFormatter",
@@ -909,14 +909,14 @@
       "-useNumericDateTimeStyle"
     ],
     "code": "const f=new RelativeDateTimeFormatter();f.locale='zh-CN';\nconsole.log(f.string(new Date(Date.now()-3600000),new Date()));",
-    "limit": "在脚本隔离运行器中使用此类型；成员列表保留属性、实例方法和静态方法的区别。",
+    "limit": "Тип доступен в изолированной среде выполнения сценариев. В списке элементов отдельно указаны свойства, методы экземпляра и статические методы.",
     "source": "https://docs.scriptable.app/relativedatetimeformatter/"
   },
   {
     "name": "Reminder",
     "type": "reminder",
-    "description": "管理应用中的提醒事项与重复规则",
-    "detail": "使用 Reminder 完成管理应用中的提醒事项与重复规则。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Управление напоминаниями приложения и правилами их повторения",
+    "detail": "Используйте Reminder для следующей задачи: управление напоминаниями приложения и правилами их повторения. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "identifier",
       "title",
@@ -965,14 +965,14 @@
       "+completedBetween"
     ],
     "code": "console.log((await Reminder.all()).length);",
-    "limit": "提醒事项在应用中持久保存，通过 Android 通知与闹钟实现提醒；与 Apple 提醒事项不互通。",
+    "limit": "Напоминания сохраняются в приложении и реализованы через уведомления и будильники Android. Они не синхронизируются с Apple Reminders.",
     "source": "https://docs.scriptable.app/reminder/"
   },
   {
     "name": "Request",
     "type": "request",
-    "description": "HTTP 请求、重定向、上传和响应数据",
-    "detail": "使用 Request 完成HTTP 请求、重定向、上传和响应数据。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "HTTP-запросы, перенаправления, загрузка и данные ответов",
+    "detail": "Используйте Request для следующей задачи: http-запросы, перенаправления, загрузка и данные ответов. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "url",
       "method",
@@ -993,27 +993,27 @@
       "-addImageToMultipart"
     ],
     "code": "const r=new Request('https://jsonplaceholder.typicode.com/todos/1');\nr.timeoutInterval=15;console.log(await r.loadJSON());\nconsole.log(r.response.statusCode);",
-    "limit": "HTTP 响应上限 16 MB；支持 multipart、重定向回调及明确启用的不安全 TLS。浏览器网络预览仍受 CORS 限制。",
+    "limit": "Максимальный размер HTTP-ответа — 16 МБ. Поддерживаются multipart, обработчики перенаправлений и явно включённый небезопасный TLS. В браузере сетевые запросы по-прежнему ограничены CORS.",
     "source": "https://docs.scriptable.app/request/"
   },
   {
     "name": "Safari",
     "type": "safari",
-    "description": "在浏览器或隔离 WebView 打开网址",
-    "detail": "使用 Safari 完成在浏览器或隔离 WebView 打开网址。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Открытие адресов в браузере или изолированном WebView",
+    "detail": "Используйте Safari для следующей задачи: открытие адресов в браузере или изолированном webview. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "+openInApp",
       "+open"
     ],
-    "code": "// 在点击运行前确认目标网址。\nawait Safari.openInApp('https://docs.scriptable.app/');",
-    "limit": "外部浏览器由系统选择；应用内网页在没有原生桥的隔离 WebView 中显示。",
+    "code": "// 在点击运行前Подтвердить目标网址。\nawait Safari.openInApp('https://docs.scriptable.app/');",
+    "limit": "Внешний браузер выбирается системой. Встроенная веб-страница показывается в изолированном WebView без нативного моста.",
     "source": "https://docs.scriptable.app/safari/"
   },
   {
     "name": "Script",
     "type": "script",
-    "description": "读取脚本名称、保存组件与运行结果",
-    "detail": "使用 Script 完成读取脚本名称、保存组件与运行结果。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Получение имени сценария, сохранение виджета и результата выполнения",
+    "detail": "Используйте Script для следующей задачи: получение имени сценария, сохранение виджета и результата выполнения. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "+name",
       "+complete",
@@ -1021,14 +1021,14 @@
       "+setWidget"
     ],
     "code": "console.log(Script.name());\nScript.setShortcutOutput({message:'完成'});\nScript.complete();",
-    "limit": "普通前台运行最多 30 分钟；组件脚本最多 60 秒，另有 90 秒看门狗。快捷输出在 Android 调用链中适配，不连接 Siri。",
+    "limit": "Обычный запуск на переднем плане ограничен 30 минутами; сценарий виджета — 60 секундами, дополнительный watchdog — 90 секунд. Вывод ярлыков адаптирован для Android и не подключает Siri.",
     "source": "https://docs.scriptable.app/script/"
   },
   {
     "name": "SFSymbol",
     "type": "sfsymbol",
-    "description": "将 SF 标识转换为原创或 Android 图标",
-    "detail": "使用 SFSymbol 完成将 SF 标识转换为原创或 Android 图标。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Преобразование имён SF Symbols в оригинальные значки или значки Android",
+    "detail": "Используйте SFSymbol для следующей задачи: преобразование имён sf symbols в оригинальные значки или значки android. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "image",
       "+named",
@@ -1044,52 +1044,52 @@
       "-applyBlackWeight"
     ],
     "code": "const symbol=SFSymbol.named('cloud.heavyrain.fill');\nsymbol.applyFont(Font.systemFont(60));\nconsole.log(symbol.platformIcon,symbol.isFallback);\nawait QuickLook.present(symbol.image);",
-    "limit": "支持 SF 7.0 名称元数据中的 9155 个标识，绘制原创和 7448 个 MDI 图标；其中 2051 个使用可检查的通用替代。isFallback、platformIcon 和 mappingConfidence 会说明映射，图形不使用 Apple 素材。",
+    "limit": "Поддерживаются 9155 имён из метаданных SF 7.0, оригинальная отрисовка и 7448 значков MDI; для 2051 имени используется проверяемая универсальная замена. isFallback, platformIcon и mappingConfidence описывают сопоставление; графика Apple не используется.",
     "source": "https://docs.scriptable.app/sfsymbol/"
   },
   {
     "name": "ShareSheet",
     "type": "sharesheet",
-    "description": "使用系统分享文字、图片和文件",
-    "detail": "使用 ShareSheet 完成使用系统分享文字、图片和文件。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Системное меню отправки текста, изображений и файлов",
+    "detail": "Используйте ShareSheet для следующей задачи: системное меню отправки текста, изображений и файлов. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "+present"
     ],
     "code": "await ShareSheet.present(['来自 '+Script.name()+' 的文字']);",
-    "limit": "使用 Android 系统分享面板，最多 20 个项目；接收应用决定最终处理方式。",
+    "limit": "Используется системное меню отправки Android, до 20 элементов. Окончательный способ обработки выбирает принимающее приложение.",
     "source": "https://docs.scriptable.app/sharesheet/"
   },
   {
     "name": "Size",
     "type": "size",
-    "description": "表示宽度与高度",
-    "detail": "使用 Size 完成表示宽度与高度。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Представление ширины и высоты",
+    "detail": "Используйте Size для следующей задачи: представление ширины и высоты. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "width",
       "height",
       "-new Size"
     ],
     "code": "const size=new Size(160,100);console.log(size.width,size.height);",
-    "limit": "在脚本隔离运行器中使用此类型；成员列表保留属性、实例方法和静态方法的区别。",
+    "limit": "Тип доступен в изолированной среде выполнения сценариев. В списке элементов отдельно указаны свойства, методы экземпляра и статические методы.",
     "source": "https://docs.scriptable.app/size/"
   },
   {
     "name": "Speech",
     "type": "speech",
-    "description": "使用系统文字转语音朗读",
-    "detail": "使用 Speech 完成使用系统文字转语音朗读。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Озвучивание текста системным синтезатором речи",
+    "detail": "Используйте Speech для следующей задачи: озвучивание текста системным синтезатором речи. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "+speak"
     ],
-    "code": "Speech.speak('你好，欢迎使用安卓脚本。','zh-CN');",
-    "limit": "需要系统文字转语音引擎和对应语言数据。",
+    "code": "Speech.speak('Привет，欢迎使用安卓Сценарий。','zh-CN');",
+    "limit": "Требуется системный движок синтеза речи и языковые данные для выбранного языка.",
     "source": "https://docs.scriptable.app/speech/"
   },
   {
     "name": "TextField",
     "type": "textfield",
-    "description": "配置弹窗输入框、键盘和样式",
-    "detail": "使用 TextField 完成配置弹窗输入框、键盘和样式。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Настройка полей ввода в диалогах, клавиатуры и оформления",
+    "detail": "Используйте TextField для следующей задачи: настройка полей ввода в диалогах, клавиатуры и оформления. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "text",
       "placeholder",
@@ -1109,15 +1109,15 @@
       "-centerAlignText",
       "-rightAlignText"
     ],
-    "code": "const a=new Alert();const field=a.addTextField('邮箱');\nfield.setEmailAddressKeyboard();field.font=Font.systemFont(16);\nfield.textColor=Color.blue();a.addAction('确认');\nawait a.presentAlert();console.log(field.text);",
-    "limit": "由 Alert.addTextField/addSecureTextField 返回；支持文字、密码、字体、颜色、9 种键盘提示和 3 种对齐。实际键盘由输入法决定。",
+    "code": "const a=new Alert();const field=a.addTextField('邮箱');\nfield.setEmailAddressKeyboard();field.font=Font.systemFont(16);\nfield.textColor=Color.blue();a.addAction('Подтвердить');\nawait a.presentAlert();console.log(field.text);",
+    "limit": "Возвращается из Alert.addTextField/addSecureTextField. Поддерживаются текст, пароль, шрифт, цвет, девять подсказок для клавиатуры и три варианта выравнивания. Фактическая клавиатура зависит от метода ввода.",
     "source": "https://docs.scriptable.app/textfield/"
   },
   {
     "name": "Timer",
     "type": "timer",
-    "description": "在当前运行中安排延迟和重复任务",
-    "detail": "使用 Timer 完成在当前运行中安排延迟和重复任务。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Запуск отложенных и повторяющихся задач во время выполнения сценария",
+    "detail": "Используйте Timer для следующей задачи: запуск отложенных и повторяющихся задач во время выполнения сценария. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "timeInterval",
       "repeats",
@@ -1127,14 +1127,14 @@
       "+schedule"
     ],
     "code": "Timer.schedule(500,false,()=>{console.log('500 毫秒');Script.complete();});",
-    "limit": "仅在当前脚本运行时有效，以毫秒为单位；前台运行最多 30 分钟。持久后台任务使用通知或组件刷新。",
+    "limit": "Действует только во время текущего сценария; время указывается в миллисекундах. Активный запуск ограничен 30 минутами. Для постоянных фоновых задач используйте уведомления или обновление виджетов.",
     "source": "https://docs.scriptable.app/timer/"
   },
   {
     "name": "UITable",
     "type": "uitable",
-    "description": "原生表格、分组标题和点击回调",
-    "detail": "使用 UITable 完成原生表格、分组标题和点击回调。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Нативные таблицы, заголовки групп и обработчики нажатий",
+    "detail": "Используйте UITable для следующей задачи: нативные таблицы, заголовки групп и обработчики нажатий. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "showSeparators",
       "-new UITable",
@@ -1144,15 +1144,15 @@
       "-reload",
       "-present"
     ],
-    "code": "const table=new UITable();table.showSeparators=true;\nconst row=new UITableRow();row.addText('可点击的行','本地表格');\nrow.onSelect=()=>console.log('已选择');table.addRow(row);\nawait table.present();",
-    "limit": "使用 Android 原生表格与异步交互回调；重新加载可更新当前表格。",
+    "code": "const table=new UITable();table.showSeparators=true;\nconst row=new UITableRow();row.addText('Нажимаемая строка','Локальная таблица');\nrow.onSelect=()=>console.log('Выбрано');table.addRow(row);\nawait table.present();",
+    "limit": "Используются нативная таблица Android и асинхронные обработчики взаимодействия. Перезагрузка позволяет обновить текущую таблицу.",
     "source": "https://docs.scriptable.app/uitable/"
   },
   {
     "name": "UITableCell",
     "type": "uitablecell",
-    "description": "表格的文字、图片与按钮单元格",
-    "detail": "使用 UITableCell 完成表格的文字、图片与按钮单元格。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Ячейки таблицы с текстом, изображениями и кнопками",
+    "detail": "Используйте UITableCell для следующей задачи: ячейки таблицы с текстом, изображениями и кнопками. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "widthWeight",
       "onTap",
@@ -1170,14 +1170,14 @@
       "-rightAligned"
     ],
     "code": "const table=new UITable(),row=new UITableRow();\nrow.addCell(UITableCell.text('标题','副标题'));\ntable.addRow(row);await table.present();",
-    "limit": "在脚本隔离运行器中使用此类型；成员列表保留属性、实例方法和静态方法的区别。",
+    "limit": "Тип доступен в изолированной среде выполнения сценариев. В списке элементов отдельно указаны свойства, методы экземпляра и статические методы.",
     "source": "https://docs.scriptable.app/uitablecell/"
   },
   {
     "name": "UITableRow",
     "type": "uitablerow",
-    "description": "组合单元格并处理行选择",
-    "detail": "使用 UITableRow 完成组合单元格并处理行选择。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Объединение ячеек и обработка выбора строк",
+    "detail": "Используйте UITableRow для следующей задачи: объединение ячеек и обработка выбора строк. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "cellSpacing",
       "height",
@@ -1192,15 +1192,15 @@
       "-addImageAtURL",
       "-addButton"
     ],
-    "code": "const row=new UITableRow();row.height=64;\nrow.addText('第一列');row.addText('第二列');\nconst table=new UITable();table.addRow(row);await table.present();",
-    "limit": "在脚本隔离运行器中使用此类型；成员列表保留属性、实例方法和静态方法的区别。",
+    "code": "const row=new UITableRow();row.height=64;\nrow.addText('Первый столбец');row.addText('Второй столбец');\nconst table=new UITable();table.addRow(row);await table.present();",
+    "limit": "Тип доступен в изолированной среде выполнения сценариев. В списке элементов отдельно указаны свойства, методы экземпляра и статические методы.",
     "source": "https://docs.scriptable.app/uitablerow/"
   },
   {
     "name": "URLScheme",
     "type": "urlscheme",
-    "description": "创建启动、运行和脚本设置链接",
-    "detail": "使用 URLScheme 完成创建启动、运行和脚本设置链接。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Создание ссылок для запуска, выполнения и настроек сценариев",
+    "detail": "Используйте URLScheme для следующей задачи: создание ссылок для запуска, выполнения и настроек сценариев. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "+allParameters",
       "+parameter",
@@ -1209,26 +1209,26 @@
       "+forRunningScript"
     ],
     "code": "console.log(URLScheme.forRunningScript());\nconsole.log(URLScheme.parameter('example'));",
-    "limit": "Android 采用 scriptable-android:// 链接，可配合主屏幕快捷入口、Tasker 或其他支持 URI 的自动化应用。",
+    "limit": "В Android используются ссылки scriptable-android://; они работают с ярлыками главного экрана, Tasker и другими приложениями автоматизации с поддержкой URI.",
     "source": "https://docs.scriptable.app/urlscheme/"
   },
   {
     "name": "UUID",
     "type": "uuid",
-    "description": "生成唯一标识符",
-    "detail": "使用 UUID 完成生成唯一标识符。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Создание уникальных идентификаторов",
+    "detail": "Используйте UUID для следующей задачи: создание уникальных идентификаторов. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "+string"
     ],
     "code": "console.log(UUID.string());",
-    "limit": "在脚本隔离运行器中使用此类型；成员列表保留属性、实例方法和静态方法的区别。",
+    "limit": "Тип доступен в изолированной среде выполнения сценариев. В списке элементов отдельно указаны свойства, методы экземпляра и статические методы.",
     "source": "https://docs.scriptable.app/uuid/"
   },
   {
     "name": "WebView",
     "type": "webview",
-    "description": "加载网页、评估脚本和显示本地 HTML",
-    "detail": "使用 WebView 完成加载网页、评估脚本和显示本地 HTML。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Загрузка веб-страниц, выполнение JavaScript и показ локального HTML",
+    "detail": "Используйте WebView для следующей задачи: загрузка веб-страниц, выполнение javascript и показ локального html. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "shouldAllowRequest",
       "-new WebView",
@@ -1244,15 +1244,15 @@
       "-present",
       "-waitForLoad"
     ],
-    "code": "const view=new WebView();\nawait view.loadHTML('<html><body><h1>本地页面</h1></body></html>');\nconsole.log(await view.evaluateJavaScript('21*2'));\nawait view.present();",
-    "limit": "隔离网页无原生桥；支持本地 HTML、网络请求与 completion(value)。加载最长 60 秒，completion 最长两分钟；应用结束运行后释放网页。",
+    "code": "const view=new WebView();\nawait view.loadHTML('<html><body><h1>Локальная страница</h1></body></html>');\nconsole.log(await view.evaluateJavaScript('21*2'));\nawait view.present();",
+    "limit": "Изолированная веб-страница не имеет нативного моста. Поддерживаются локальный HTML, сетевые запросы и completion(value). Загрузка ограничена 60 секундами, completion — двумя минутами; после завершения приложения страница освобождается.",
     "source": "https://docs.scriptable.app/webview/"
   },
   {
     "name": "WidgetDate",
     "type": "widgetdate",
-    "description": "在组件中显示日期、时间和计时",
-    "detail": "使用 WidgetDate 完成在组件中显示日期、时间和计时。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Отображение даты, времени и таймера в виджетах",
+    "detail": "Используйте WidgetDate для следующей задачи: отображение даты, времени и таймера в виджетах. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "date",
       "textColor",
@@ -1274,14 +1274,14 @@
       "-applyTimerStyle"
     ],
     "code": "const w=new ListWidget();w.addDate(new Date()).applyTimeStyle();\nawait w.presentMedium();",
-    "limit": "日期样式在组件刷新时生成；连续计时和系统锁屏交互以 Android 组件实际能力为准。",
+    "limit": "Формат даты формируется при обновлении виджета. Непрерывный таймер и взаимодействие с системным экраном блокировки ограничены возможностями виджетов Android.",
     "source": "https://docs.scriptable.app/widgetdate/"
   },
   {
     "name": "WidgetImage",
     "type": "widgetimage",
-    "description": "配置组件图片、尺寸、透明度和着色",
-    "detail": "使用 WidgetImage 完成配置组件图片、尺寸、透明度和着色。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Настройка изображений, размеров, прозрачности и оттенка в виджетах",
+    "detail": "Используйте WidgetImage для следующей задачи: настройка изображений, размеров, прозрачности и оттенка в виджетах. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "image",
       "resizable",
@@ -1300,26 +1300,26 @@
       "-applyFillingContentMode"
     ],
     "code": "const w=new ListWidget(),image=w.addImage(SFSymbol.named('heart.fill').image);\nimage.tintColor=Color.red();image.imageSize=new Size(40,40);\nawait w.presentMedium();",
-    "limit": "支持图片、尺寸、透明度、边框、裁切与着色；布局与字体遵循 Android 渲染。",
+    "limit": "Поддерживаются изображение, размер, прозрачность, рамка, обрезка и оттенок. Макет и шрифты отображаются средствами Android.",
     "source": "https://docs.scriptable.app/widgetimage/"
   },
   {
     "name": "WidgetSpacer",
     "type": "widgetspacer",
-    "description": "控制组件中的固定或弹性间距",
-    "detail": "使用 WidgetSpacer 完成控制组件中的固定或弹性间距。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Управление фиксированными и гибкими отступами в виджетах",
+    "detail": "Используйте WidgetSpacer для следующей задачи: управление фиксированными и гибкими отступами в виджетах. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "length"
     ],
-    "code": "const w=new ListWidget();w.addText('上');w.addSpacer(20);w.addText('下');\nawait w.presentMedium();",
-    "limit": "在脚本隔离运行器中使用此类型；成员列表保留属性、实例方法和静态方法的区别。",
+    "code": "const w=new ListWidget();w.addText('Сверху');w.addSpacer(20);w.addText('Снизу');\nawait w.presentMedium();",
+    "limit": "Тип доступен в изолированной среде выполнения сценариев. В списке элементов отдельно указаны свойства, методы экземпляра и статические методы.",
     "source": "https://docs.scriptable.app/widgetspacer/"
   },
   {
     "name": "WidgetStack",
     "type": "widgetstack",
-    "description": "组合横向和纵向组件布局",
-    "detail": "使用 WidgetStack 完成组合横向和纵向组件布局。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Комбинирование горизонтальных и вертикальных макетов виджетов",
+    "detail": "Используйте WidgetStack для следующей задачи: комбинирование горизонтальных и вертикальных макетов виджетов. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "backgroundColor",
       "backgroundImage",
@@ -1343,15 +1343,15 @@
       "-layoutHorizontally",
       "-layoutVertically"
     ],
-    "code": "const w=new ListWidget(),row=w.addStack();row.layoutHorizontally();\nrow.spacing=12;row.addText('左');row.addText('右');\nawait w.presentMedium();",
-    "limit": "在脚本隔离运行器中使用此类型；成员列表保留属性、实例方法和静态方法的区别。",
+    "code": "const w=new ListWidget(),row=w.addStack();row.layoutHorizontally();\nrow.spacing=12;row.addText('Слева');row.addText('Справа');\nawait w.presentMedium();",
+    "limit": "Тип доступен в изолированной среде выполнения сценариев. В списке элементов отдельно указаны свойства, методы экземпляра и статические методы.",
     "source": "https://docs.scriptable.app/widgetstack/"
   },
   {
     "name": "WidgetText",
     "type": "widgettext",
-    "description": "配置组件文字、字体、阴影与行数",
-    "detail": "使用 WidgetText 完成配置组件文字、字体、阴影与行数。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Настройка текста, шрифта, тени и количества строк в виджетах",
+    "detail": "Используйте WidgetText для следующей задачи: настройка текста, шрифта, тени и количества строк в виджетах. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "text",
       "textColor",
@@ -1367,15 +1367,15 @@
       "-centerAlignText",
       "-rightAlignText"
     ],
-    "code": "const w=new ListWidget(),text=w.addText('文字样式');\ntext.font=Font.boldSystemFont(20);text.textColor=Color.white();\ntext.shadowColor=Color.black();text.shadowRadius=2;\nawait w.presentMedium();",
-    "limit": "在脚本隔离运行器中使用此类型；成员列表保留属性、实例方法和静态方法的区别。",
+    "code": "const w=new ListWidget(),text=w.addText('Оформление текста');\ntext.font=Font.boldSystemFont(20);text.textColor=Color.white();\ntext.shadowColor=Color.black();text.shadowRadius=2;\nawait w.presentMedium();",
+    "limit": "Тип доступен в изолированной среде выполнения сценариев. В списке элементов отдельно указаны свойства, методы экземпляра и статические методы.",
     "source": "https://docs.scriptable.app/widgettext/"
   },
   {
     "name": "XMLParser",
     "type": "xmlparser",
-    "description": "按回调解析 XML、实体与 CDATA",
-    "detail": "使用 XMLParser 完成按回调解析 XML、实体与 CDATA。下面列出文档成员；示例可以保存为独立脚本，再按需运行。",
+    "description": "Разбор XML с помощью обработчиков, сущностей и CDATA",
+    "detail": "Используйте XMLParser для следующей задачи: разбор xml с помощью обработчиков, сущностей и cdata. Ниже перечислены элементы API. Пример можно сохранить как отдельный сценарий и запускать по мере необходимости.",
     "members": [
       "didStartDocument",
       "didEndDocument",
@@ -1387,8 +1387,8 @@
       "-new XMLParser",
       "-parse"
     ],
-    "code": "const p=new XMLParser('<items><item id=\"1\">你好</item></items>');\np.didStartElement=(name,attributes)=>console.log(name,attributes);\np.foundCharacters=text=>console.log(text);\np.parseErrorOccurred=error=>console.error(error.message);\nconsole.log(p.parse());",
-    "limit": "本地同步解析，支持实体、注释、CDATA 和命名空间名称；最多 8 MB、嵌套 512 层，不加载外部实体。",
+    "code": "const p=new XMLParser('<items><item id=\"1\">Привет</item></items>');\np.didStartElement=(name,attributes)=>console.log(name,attributes);\np.foundCharacters=text=>console.log(text);\np.parseErrorOccurred=error=>console.error(error.message);\nconsole.log(p.parse());",
+    "limit": "Синхронный локальный разбор. Поддерживаются сущности, комментарии, CDATA и имена пространств имён. Ограничения: 8 МБ и 512 уровней вложенности; внешние сущности не загружаются.",
     "source": "https://docs.scriptable.app/xmlparser/"
   }
 ]
