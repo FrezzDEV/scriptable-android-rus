@@ -4,14 +4,14 @@
   const views = new Map(), tables = new Map(), evaluations = new Map();
   const timeout = (operation, ms, message) => new Promise((resolve, reject) => { const timer = setTimeout(() => reject(new Error(message)), ms); operation.then(value => { clearTimeout(timer); resolve(value); }, error => { clearTimeout(timer); reject(error); }); });
   function style(element, properties) { Object.assign(element.style, properties); return element; }
-  function frame() { const element = document.createElement('iframe'); element.setAttribute('sandbox', 'allow-scripts allow-forms'); element.referrerPolicy = 'no-referrer'; element.title = '脚本网页'; style(element, { border:'0', width:'100%', height:'100%', display:'none' }); document.body.append(element); return element; }
-  function browser(id, options) { let view = views.get(id); if (!view) { if (views.size >= 8) throw new Error('最多可创建八个网页视图'); view = {id,frame:frame(),channel:crypto.randomUUID(),options,runId:options.runId,waiters:[],navigations:new Map(),injected:false}; views.set(id,view); } return view; }
+  function frame() { const element = document.createElement('iframe'); element.setAttribute('sandbox', 'allow-scripts allow-forms'); element.referrerPolicy = 'no-referrer'; element.title = 'Страница сценария'; style(element, { border:'0', width:'100%', height:'100%', display:'none' }); document.body.append(element); return element; }
+  function browser(id, options) { let view = views.get(id); if (!view) { if (views.size >= 8) throw new Error('Можно создать не более восьми окон веб-просмотра'); view = {id,frame:frame(),channel:crypto.randomUUID(),options,runId:options.runId,waiters:[],navigations:new Map(),injected:false}; views.set(id,view); } return view; }
   function present(content, fullscreen, finish) {
     const overlay = style(document.createElement('div'), { position:'fixed', inset:'0', zIndex:'10000', background:'#0008', display:'flex', alignItems:fullscreen?'stretch':'flex-end', justifyContent:'center', padding:fullscreen?'0':'14px' });
     overlay.className = 'presentation-browser-overlay';
     const panel = style(document.createElement('div'), {display:'flex',flexDirection:'column',width:'100%',maxWidth:fullscreen?'none':'760px',height:fullscreen?'100%':'88%',borderRadius:fullscreen?'0':'16px',overflow:'hidden',background:'#fff',color:'#202b40'});
     const toolbar = style(document.createElement('div'), {display:'flex',justifyContent:'flex-end',padding:'10px 16px',borderBottom:'1px solid #e0e5ed'});
-    const done = style(document.createElement('button'), {border:'0',borderRadius:'8px',padding:'8px 18px',background:'#5450d6',color:'#fff',cursor:'pointer'}); done.textContent='完成'; toolbar.append(done);
+    const done = style(document.createElement('button'), {border:'0',borderRadius:'8px',padding:'8px 18px',background:'#5450d6',color:'#fff',cursor:'pointer'}); done.textContent='Готово'; toolbar.append(done);
     style(content,{display:'block',flex:'1',minHeight:'0'});panel.append(toolbar,content);overlay.append(panel);document.body.append(overlay);
     let closed = false; const close = () => { if (closed) return; closed=true; content.remove();overlay.remove();window.removeEventListener('keydown',escape);finish(); };
     const escape = event => { if(event.key==='Escape')close(); };window.addEventListener('keydown',escape);done.onclick=close;done.focus(); return close;
@@ -36,31 +36,31 @@
   async function load(view,payload) {
     view.intercept=!!payload.interceptNavigation;let html;
     if(payload.mode==='file') {
-      const path=payload.path.replace(/^file:\/\//,''),entry=window.Host.sync('bootstrap').files[path];if(!entry || entry.type!=='file')throw new Error('私有文件不存在');
+      const path=payload.path.replace(/^file:\/\//,''),entry=window.Host.sync('bootstrap').files[path];if(!entry || entry.type!=='file')throw new Error('Локальный файл не найден');
       if(/\.(png|jpe?g|gif|webp)$/i.test(path))html=`<img style="max-width:100%" src="data:image/${path.split('.').pop()};base64,${entry.base64 || ''}">`;
       else html=localResources(entry.text===undefined?new TextDecoder().decode(Uint8Array.from(atob(entry.base64||''),char=>char.charCodeAt(0))):entry.text,path);
     } else if(payload.mode==='html')html=payload.html;
     else {
-      const url=new URL(payload.url);if(!['http:','https:'].includes(url.protocol))throw new Error('网页只支持 HTTP/HTTPS');
+      const url=new URL(payload.url);if(!['http:','https:'].includes(url.protocol))throw new Error('Для веб-страниц поддерживаются только HTTP и HTTPS');
       // CORS can prevent source inspection in browser preview. Native Android WebView has full evaluation.
-      try { const response=await timeout(fetch(url),15000,'网页请求超时'); if(!response.ok)throw new Error('HTTP '+response.status);html=await response.text();payload={...payload,baseURL:response.url||url.href}; }
+      try { const response=await timeout(fetch(url),15000,'Истекло время ожидания веб-запроса'); if(!response.ok)throw new Error('HTTP '+response.status);html=await response.text();payload={...payload,baseURL:response.url||url.href}; }
       catch { view.injected=false;view.frame.removeAttribute('srcdoc');view.frame.src=url.href;return waitLoad(view); }
     }
-    if(typeof html!=='string' || html.length>4*1024*1024)throw new Error('网页 HTML 无效或超过 4 MB');
+    if(typeof html!=='string' || html.length>4*1024*1024)throw new Error('HTML-код веб-страницы недопустим или превышает 4 МБ');
     const base=payload.baseURL?`<base href="${String(payload.baseURL).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">`:'';
     view.injected=true;view.frame.removeAttribute('src'); const operation=waitLoad(view);view.frame.srcdoc=injection(view)+base+html;return operation;
   }
-  function waitLoad(view) { return timeout(new Promise((resolve,reject)=>{view.waiters.push({resolve,reject});view.frame.onload=()=>{for(const item of view.waiters.splice(0))item.resolve(null);};view.frame.onerror=()=>{for(const item of view.waiters.splice(0))item.reject(new Error('网页加载失败'));};}),60000,'网页加载超时'); }
-  function destroy(view) { if(view.close)view.close();view.frame.remove();views.delete(view.id);for(const [key,item] of evaluations)if(item.view===view){item.reject(new Error('网页已关闭'));evaluations.delete(key);}for(const item of view.waiters.splice(0))item.reject(new Error('网页已关闭')); }
+  function waitLoad(view) { return timeout(new Promise((resolve,reject)=>{view.waiters.push({resolve,reject});view.frame.onload=()=>{for(const item of view.waiters.splice(0))item.resolve(null);};view.frame.onerror=()=>{for(const item of view.waiters.splice(0))item.reject(new Error('Не удалось загрузить веб-страницу'));};}),60000,'Истекло время ожидания загрузки веб-страницы'); }
+  function destroy(view) { if(view.close)view.close();view.frame.remove();views.delete(view.id);for(const [key,item] of evaluations)if(item.view===view){item.reject(new Error('Веб-страница закрыта'));evaluations.delete(key);}for(const item of view.waiters.splice(0))item.reject(new Error('Веб-страница закрыта')); }
   function safeImage(value) { return typeof value==='string'&&/^data:image\/(png|jpeg|webp|gif|svg\+xml);base64,/i.test(value)?value:null; }
   function renderTable(state) {
-    state.content.replaceChildren();const payload=state.payload;if((payload.rows||[]).length>500)throw new Error('表格最多支持 500 行');
+    state.content.replaceChildren();const payload=state.payload;if((payload.rows||[]).length>500)throw new Error('Таблица поддерживает не более 500 строк');
     (payload.rows||[]).forEach((row,index)=>{
       const element=style(document.createElement('div'),{display:'flex',alignItems:'center',gap:(row.cellSpacing||0)+'px',padding:'6px 12px',height:Math.max(24,row.height||44)+'px',boxSizing:'border-box',background:row.backgroundColor||(row.isHeader?'#f0f2f6':'#fff'),borderBottom:payload.showSeparators?'1px solid #e0e5ed':'0',fontWeight:row.isHeader?'600':'normal'});
       const selected=cell=>{state.options.onEvent?.({type:cell?'tap':'select',tableId:state.id,rowId:row.rowId,cellId:cell?.cellId,index});if(cell?cell.dismissOnTap:row.dismissOnSelect!==false)setTimeout(()=>state.close?.(),80);};
       for(const cell of (row.cells||[]).slice(0,50)) {
         let item;
-        if(cell.type==='image') { item=document.createElement('img');item.alt='脚本图片';const url=safeImage(cell.image)||(cell.imageURL&&/^https?:\/\//i.test(cell.imageURL)?cell.imageURL:null);if(url)item.src=url;style(item,{height:'100%',objectFit:'contain'}); }
+        if(cell.type==='image') { item=document.createElement('img');item.alt='Изображение сценария';const url=safeImage(cell.image)||(cell.imageURL&&/^https?:\/\//i.test(cell.imageURL)?cell.imageURL:null);if(url)item.src=url;style(item,{height:'100%',objectFit:'contain'}); }
         else { item=document.createElement('div');const title=document.createElement('div');title.textContent=cell.title||'';style(title,{color:cell.titleColor||(cell.type==='button'?'#007aff':'#202b40'),fontSize:(cell.titleFont?.size||17)+'px',fontWeight:cell.titleFont?.weight||(row.isHeader?'600':'normal'),fontFamily:cell.titleFont?.family||'system-ui'});item.append(title);if(cell.subtitle){const subtitle=document.createElement('div');subtitle.textContent=cell.subtitle;style(subtitle,{color:cell.subtitleColor||'#61718a',fontSize:(cell.subtitleFont?.size||13)+'px',fontFamily:cell.subtitleFont?.family||'system-ui'});item.append(subtitle);} }
         style(item,{flex:String(Math.max(.01,cell.widthWeight||1))+' 1 0',minWidth:'0',textAlign:cell.alignment||'left',overflow:'hidden'});
         if(cell.tappable){item.onclick=event=>{event.stopPropagation();selected(cell);};item.style.cursor='pointer';item.setAttribute('role','button');item.tabIndex=0;item.onkeydown=event=>{if(event.key==='Enter')selected(cell);};}element.append(item);
@@ -77,19 +77,19 @@
   window.PresentationBrowser={
     handles(action){return action.startsWith('webview.')||['table.present','table.reload','safari.present','callback.open','url.open'].includes(action);},
     async call(action,payload,options={}) {
-      if(action==='table.present'){if(tables.has(payload.tableId))throw new Error('表格已经显示');const state={id:payload.tableId,payload,options,runId:options.runId,content:style(document.createElement('div'),{overflow:'auto'})};tables.set(state.id,state);renderTable(state);return new Promise(resolve=>{state.close=present(state.content,payload.fullscreen,()=>{tables.delete(state.id);resolve(null);});});}
+      if(action==='table.present'){if(tables.has(payload.tableId))throw new Error('Таблица уже открыта');const state={id:payload.tableId,payload,options,runId:options.runId,content:style(document.createElement('div'),{overflow:'auto'})};tables.set(state.id,state);renderTable(state);return new Promise(resolve=>{state.close=present(state.content,payload.fullscreen,()=>{tables.delete(state.id);resolve(null);});});}
       if(action==='table.reload'){const state=tables.get(payload.tableId);if(state){state.payload=payload;renderTable(state);}return null;}
       if(action==='safari.present'){const view=browser(crypto.randomUUID(),options);await load(view,{mode:'url',url:payload.url});return new Promise(resolve=>{view.close=present(view.frame,payload.fullscreen,()=>{view.close=null;destroy(view);resolve(null);});});}
-      if(action==='callback.open')throw new Error('跨应用 x-callback-url 返回需要安卓安装版');
-      if(action==='url.open'){const url=new URL(payload.url);if(['javascript:','file:','data:','content:','intent:'].includes(url.protocol))throw new Error('不支持此链接');window.open(url.href,'_blank','noopener');return true;}
-      const view=action==='webview.load'?browser(payload.webviewId,options):views.get(payload.webviewId);if(!view){if(action==='webview.close')return null;throw new Error('请先载入网页内容');}view.options=options;
+      if(action==='callback.open')throw new Error('Для возврата между приложениями через x-callback-url требуется приложение Android');
+      if(action==='url.open'){const url=new URL(payload.url);if(['javascript:','file:','data:','content:','intent:'].includes(url.protocol))throw new Error('Эта ссылка не поддерживается');window.open(url.href,'_blank','noopener');return true;}
+      const view=action==='webview.load'?browser(payload.webviewId,options):views.get(payload.webviewId);if(!view){if(action==='webview.close')return null;throw new Error('Сначала загрузите содержимое веб-страницы');}view.options=options;
       if(action==='webview.load')return load(view,payload);
       if(action==='webview.wait')return waitLoad(view);
       if(action==='webview.close'){destroy(view);return null;}
-      if(action==='webview.present'){if(view.close)throw new Error('网页已经显示');return new Promise(resolve=>{view.close=present(view.frame,payload.fullscreen,()=>{view.close=null;view.frame.style.display='none';document.body.append(view.frame);resolve(null);});});}
+      if(action==='webview.present'){if(view.close)throw new Error('Веб-страница уже открыта');return new Promise(resolve=>{view.close=present(view.frame,payload.fullscreen,()=>{view.close=null;view.frame.style.display='none';document.body.append(view.frame);resolve(null);});});}
       if(action==='webview.navigate'){const url=view.navigations.get(payload.navigationId);view.navigations.delete(payload.navigationId);if(payload.allow&&url)await load(view,{mode:'url',url,interceptNavigation:view.intercept});return null;}
-      if(action==='webview.evaluate'){if(!view.injected)throw new Error('此网页限制浏览器跨域读取；安卓安装版支持网页 JavaScript 求值');const id=crypto.randomUUID();return timeout(new Promise((resolve,reject)=>{evaluations.set(id,{resolve,reject,view});view.frame.contentWindow.postMessage({type:'evaluate',channel:view.channel,id,code:payload.javaScript,useCallback:payload.useCallback},'*');}),120000,'网页 JavaScript 未完成').finally(()=>evaluations.delete(id));}
-      throw new Error('未知网页操作：'+action);
+      if(action==='webview.evaluate'){if(!view.injected)throw new Error('Браузер ограничивает межсайтовое чтение. В приложении Android поддерживается выполнение JavaScript на веб-странице.');const id=crypto.randomUUID();return timeout(new Promise((resolve,reject)=>{evaluations.set(id,{resolve,reject,view});view.frame.contentWindow.postMessage({type:'evaluate',channel:view.channel,id,code:payload.javaScript,useCallback:payload.useCallback},'*');}),120000,'Выполнение JavaScript на веб-странице не завершено').finally(()=>evaluations.delete(id));}
+      throw new Error('Неизвестная операция с веб-страницей: '+action);
     },
     cancel(runId){for(const state of [...tables.values()])if(!runId||state.runId===runId)state.close?.();for(const view of [...views.values()])if(!runId||view.runId===runId)destroy(view);},
     close(){this.cancel();}
