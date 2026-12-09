@@ -105,7 +105,7 @@
     "category": "Обработка данных",
     "color": "#71ac87",
     "icon": "code",
-    "code": "const p=new XMLParser('<items><item id=\"1\">你好</item></items>');\np.didStartElement=(name,attributes)=>console.log(name,attributes);\np.foundCharacters=text=>console.log(text);\np.parseErrorOccurred=error=>console.error(error.message);\nconsole.log(p.parse());"
+    "code": "const p=new XMLParser('<items><item id=\"1\">Привет</item></items>');\np.didStartElement=(name,attributes)=>console.log(name,attributes);\np.foundCharacters=text=>console.log(text);\np.parseErrorOccurred=error=>console.error(error.message);\nconsole.log(p.parse());"
   },
   {
     "id": "example-table",
