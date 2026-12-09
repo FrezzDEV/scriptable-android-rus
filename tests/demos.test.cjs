@@ -33,7 +33,7 @@ if (!isMainThread && workerData?.demoHarness) {
           if (action === 'device.battery') result = { level: .75, isCharging: true, isDischarging: false, isFullyCharged: false };
           else if (action === 'date.format') {
             assert.equal(payload.locale, 'ru-RU'); assert.ok(Number.isFinite(payload.timestamp)); assert.equal(payload.timeZone, null);
-            const formattedFixtures = { 'MM-dd HH:mm': '10-10 12:34', 'd MMMM EEEE': '10 октября, суббота' };
+            const formattedFixtures = { 'MM-dd HH:mm': '10-10 12:34', 'd MMMM EEEE': '10 октября суббота' };
             assert.ok(Object.hasOwn(formattedFixtures, payload.dateFormat), 'Unexpected native date pattern');
             result = formattedFixtures[payload.dateFormat];
           }
@@ -208,7 +208,7 @@ if (!isMainThread && workerData?.demoHarness) {
       case 'example-date':
         assert.deepEqual(result.syncOperations.map(item => item.action), ['date.format']);
         assert.equal(widgets.length, 2); assert.equal(widgets[0].tree.children[0].text, 'И сегодня не спешите.');
-        assert.equal(widgets[0].tree.children[2].text, '10 октября, суббота'); break;
+        assert.equal(widgets[0].tree.children[2].text, '10 октября суббота'); break;
       case 'example-module': assert.equal(output[0][0], 'Привет, Android!'); assert.match(result.files['/documents/greeting-tools.js'].text, /module\.exports/); break;
       case 'example-notification': assert.equal(result.notifications.length, 1); assert.equal(result.notifications[0].triggerDate, undefined); assert.deepEqual(output, [['Уведомление отправлено.']]); break;
       case 'example-graphics': {
@@ -242,7 +242,7 @@ if (!isMainThread && workerData?.demoHarness) {
       case 'example-counts-read': assert.deepEqual(output, [['Количество календарей', 1], ['Количество событий на сегодня', 1], ['Количество контактов', 1]]); break;
       case 'example-widget-parameter': assert.equal(widgets[0].tree.children[0].text, 'Параметр тестового виджета'); break;
       case 'example-self-read':
-        assert.deepEqual(output, [['文件路径', '/documents/' + example.name + '.js'], ['行数', example.code.split('\n').length], ['字符数', example.code.length]]); break;
+        assert.deepEqual(output, [['Путь к файлу', '/documents/' + example.name + '.js'], ['行数', example.code.split('\n').length], ['字符数', example.code.length]]); break;
       case 'example-shortcut-uri':
         assert.equal(output[1][0], 'scriptable-android://run?id=' + example.id + '&scriptName=' + encodeURIComponent(example.name)); break;
       default: assert.fail('Missing behavioral assertion for ' + example.id);
