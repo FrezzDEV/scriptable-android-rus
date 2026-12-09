@@ -21,7 +21,7 @@ let browser;
   });
   assert.deepEqual(evaluated,{answer:42,completion:{answer:43},hostType:'undefined:undefined'});
   await page.evaluate(()=>{window.presented=false;PresentationBrowser.call('webview.present',{webviewId:'html',fullscreen:true},{runId:'webtest'}).then(()=>window.presented=true);});
-  await page.getByRole('button',{name:'完成',exact:true}).click();await page.waitForFunction(()=>window.presented);
+  await page.getByRole('button',{name:'Готово',exact:true}).click();await page.waitForFunction(()=>window.presented);
   await page.evaluate(()=>PresentationBrowser.call('webview.close',{webviewId:'html'}));assert.equal(await page.locator('iframe').count(),0);
   await page.evaluate(()=>{
     window.tableEvents=[];window.tableDone=false;PresentationBrowser.call('table.present',{tableId:'test',showSeparators:true,rows:[{rowId:'row',height:72,dismissOnSelect:false,selectable:true,cells:[{type:'text',cellId:'text',title:'标题',subtitle:'副标题',widthWeight:3},{type:'button',cellId:'button',title:'更新',tappable:true,dismissOnTap:false}]}]},{runId:'tabletest',onEvent:event=>window.tableEvents.push(event)}).then(()=>window.tableDone=true);
