@@ -30,6 +30,12 @@ jobs:
       - name: Установить зависимости Node.js
         run: npm ci
 
+      - name: Установить шрифты для графических тестов
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core fonts-noto-core fonts-noto-cjk
+          fc-cache -f
+
       - name: Проверить Worker, API и примеры
         run: |
           npm test
