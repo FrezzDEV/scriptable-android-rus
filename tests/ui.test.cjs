@@ -20,7 +20,7 @@ let browser;
   for(let i=0;i<60;i++){try{if((await fetch(base+'/bridge.js')).ok)break;}catch{}await delay(100);}
   const installedChrome='C:/Program Files/Google/Chrome/Application/chrome.exe';
   browser=await chromium.launch({headless:true,...(fs.existsSync(installedChrome)?{executablePath:installedChrome}:{})});
-  const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,locale:'zh-CN'});
+  const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,locale:'ru-RU'});
   // Test real browser Worker and host transport apart from interface state.
   const bridge=await context.newPage();
   await bridge.goto(base+'/bridge.js');
@@ -95,7 +95,7 @@ let browser;
   await page.locator('#properties-save').click();await page.waitForSelector('.code-input');
   assert.equal(await page.evaluate(()=>Host.sync('repo.list').length),6);
   await page.locator('#editor-more').click();
-  await page.getByText('删除脚本',{exact:true}).click();
+  await page.getByText('Удалить сценарий',{exact:true}).click();
   await page.locator('#delete-confirm').click();
   await page.waitForSelector('.script-card');
   assert.equal(await page.evaluate(()=>Host.sync('repo.list').length),5);
