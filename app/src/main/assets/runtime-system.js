@@ -175,9 +175,9 @@
       Object.assign(this, reviveItem(value, Reminder));
       const identifiers = ['reminder:' + this.identifier];
       await host('notification.removePending', { identifiers });
-      if (!this.isCompleted && this.dueDate) await host('notification.schedule', { identifier: identifiers[0], title: this.title || '提醒事项', body: this.notes, sound: 'default', triggerDate: Math.max(Date.now() + 1000, this.dueDate.getTime()) });
+      if (!this.isCompleted && this.dueDate) await host('notification.schedule', { identifier: identifiers[0], title: this.title || 'Напоминание', body: this.notes, sound: 'default', triggerDate: Math.max(Date.now() + 1000, this.dueDate.getTime()) });
       if (this.isCompleted) await host('notification.removeDelivered', { identifiers });
-      if (value._nextReminder?.dueDate) await host('notification.schedule', { identifier: 'reminder:' + value._nextReminder.identifier, title: value._nextReminder.title || '提醒事项', body: value._nextReminder.notes, sound: 'default', triggerDate: Math.max(Date.now() + 1000, value._nextReminder.dueDate) });
+      if (value._nextReminder?.dueDate) await host('notification.schedule', { identifier: 'reminder:' + value._nextReminder.identifier, title: value._nextReminder.title || 'Напоминание', body: value._nextReminder.notes, sound: 'default', triggerDate: Math.max(Date.now() + 1000, value._nextReminder.dueDate) });
       delete this._nextReminder;
     }
     async remove() {
