@@ -608,11 +608,11 @@
     flushSave();
     const script = getScript(id);
     if (!script) return;
-    showModal(script.name, '<div class="action-list"><button id="action-edit">' + icon('edit') + 'Название, цвет и значок</button><button id="action-copy">' + icon('copy') + 'Дублировать сценарий</button><button id="action-export">' + icon('upload') + 'Экспортировать файл .js</button><button id="action-delete" class="danger">' + icon('trash') + 'Удалитьсценарий</button></div>');
+    showModal(script.name, '<div class="action-list"><button id="action-edit">' + icon('edit') + 'Название, цвет и значок</button><button id="action-copy">' + icon('copy') + 'Дублировать сценарий</button><button id="action-export">' + icon('upload') + 'Экспортировать файл .js</button><button id="action-delete" class="danger">' + icon('trash') + 'Удалить сценарий</button></div>');
     document.getElementById('action-edit').onclick = () => scriptProperties(id);
     document.getElementById('action-copy').onclick = () => {
       const copy = Object.assign({}, script, { id: uniqueId(), name: uniqueName(script.name + ' копии'), updatedAt: Date.now() });
-      if (saveScript(copy)) { closeModal(); notify('ужеДублировать сценарий'); openScript(copy.id); }
+      if (saveScript(copy)) { closeModal(); notify('Сценарий скопирован'); openScript(copy.id); }
     };
     document.getElementById('action-export').onclick = () => { closeModal(); exportScript(id); };
     document.getElementById('action-delete').onclick = () => confirmDelete(id);
