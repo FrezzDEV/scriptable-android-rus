@@ -126,7 +126,7 @@ public final class ScriptWidgetProvider extends AppWidgetProvider {
         String scriptId = store(context).getString("script." + id, ""), parameter = store(context).getString("parameter." + id, ""), family = store(context).getString("family." + id, "medium");
         JSONObject tree = readTree(context, "instance-" + id);
         try {
-            if (tree.length() == 0) tree = new JSONObject().put("type", "widget").put("layout", "vertical").put("backgroundColor", "#F4F6FB").put("children", new JSONArray().put(new JSONObject().put("type", "text").put("text", "打开 Scriptable Android\n选择并运行小组件脚本").put("textColor", "#202B40").put("font", new JSONObject().put("size", 16))));
+            if (tree.length() == 0) tree = new JSONObject().put("type", "widget").put("layout", "vertical").put("backgroundColor", "#F4F6FB").put("children", new JSONArray().put(new JSONObject().put("type", "text").put("text", "Откройте Scriptable Android\nВыберите и запустите сценарий виджета").put("textColor", "#202B40").put("font", new JSONObject().put("size", 16))));
             Bundle options = manager.getAppWidgetOptions(id); int width = Math.max(64, Math.min(900, options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, "small".equals(family) ? 160 : 320))), height = Math.max(48, Math.min(900, options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, "large".equals(family) ? 320 : 160)));
             WidgetRenderer.Result result = WidgetRenderer.render(tree, width, height, context.getResources().getDisplayMetrics().density);
             views.setImageViewBitmap(R.id.widget_content, result.bitmap); views.removeAllViews(R.id.widget_hotspots); views.removeAllViews(R.id.widget_live_dates);
