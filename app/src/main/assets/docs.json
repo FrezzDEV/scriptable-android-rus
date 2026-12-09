@@ -1109,7 +1109,7 @@
       "-centerAlignText",
       "-rightAlignText"
     ],
-    "code": "const a=new Alert();const field=a.addTextField('邮箱');\nfield.setEmailAddressKeyboard();field.font=Font.systemFont(16);\nfield.textColor=Color.blue();a.addAction('Подтвердить');\nawait a.presentAlert();console.log(field.text);",
+    "code": "const a=new Alert();const field=a.addTextField('Адрес электронной почты');\nfield.setEmailAddressKeyboard();field.font=Font.systemFont(16);\nfield.textColor=Color.blue();a.addAction('Подтвердить');\nawait a.presentAlert();console.log(field.text);",
     "limit": "Возвращается из Alert.addTextField/addSecureTextField. Поддерживаются текст, пароль, шрифт, цвет, девять подсказок для клавиатуры и три варианта выравнивания. Фактическая клавиатура зависит от метода ввода.",
     "source": "https://docs.scriptable.app/textfield/"
   },
