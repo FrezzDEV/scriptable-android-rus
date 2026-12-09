@@ -709,7 +709,7 @@ public final class AndroidServices {
                 }, initial.get(Calendar.YEAR), initial.get(Calendar.MONTH), initial.get(Calendar.DAY_OF_MONTH)).show();
             }); panel.addView(button);
         }
-        AlertDialog dialog = new AlertDialog.Builder(activity).setTitle(value.optString("identifier").isEmpty() ? "Новое событие" : "Изменить событие").setView(panel).setNegativeButton("Отмена", (d, which) -> fail(r.id, new Exception("Пользователь отменил редактирование события"))).setPositiveButton("保存", null).create();
+        AlertDialog dialog = new AlertDialog.Builder(activity).setTitle(value.optString("identifier").isEmpty() ? "Новое событие" : "Изменить событие").setView(panel).setNegativeButton("Отмена", (d, which) -> fail(r.id, new Exception("Пользователь отменил редактирование события"))).setPositiveButton("Сохранить", null).create();
         show(r, dialog);
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
             try {
@@ -1119,7 +1119,7 @@ public final class AndroidServices {
             } else {
                 AlertDialog dialog = new AlertDialog.Builder(activity).setTitle("Удаление фотографий").setMessage("Удалить " + values.size() + " фотографий? Это действие нельзя отменить.")
                         .setNegativeButton("Отмена", (d, which) -> fail(r.id, new Exception("Пользователь отменил удаление фотографий")))
-                        .setPositiveButton("删除", (d, which) -> { r.uris = values; removeLegacyPhotos(r); }).create(); show(r, dialog);
+                        .setPositiveButton("Удалить", (d, which) -> { r.uris = values; removeLegacyPhotos(r); }).create(); show(r, dialog);
             }
         } catch (Exception error) { fail(r.id, error); }
     }
