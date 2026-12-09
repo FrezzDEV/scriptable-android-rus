@@ -228,7 +228,7 @@ public final class MainActivity extends Activity {
                 }
             }
             if(Intent.ACTION_SEND.equals(intent.getAction())||Intent.ACTION_SEND_MULTIPLE.equals(intent.getAction()))receiveShared(intent);
-        }catch(Exception error){showError("无法打开脚本",errorMessage(error));}
+        }catch(Exception error){showError("Не удалось открыть сценарий",errorMessage(error));}
     }
     private static Object parseArgument(String text){try{return new org.json.JSONTokener(text).nextValue();}catch(Exception ignored){return text;}}
     private void receiveShared(Intent intent){
@@ -237,16 +237,16 @@ public final class MainActivity extends Activity {
         executor.execute(()->{try{
             boolean javascript=type.equals("application/javascript")||type.equals("application/x-javascript")||type.equals("text/javascript");
             if(!javascript&&streams.size()==1){String name=sharedName(streams.get(0));javascript=type.contains("javascript")||name.toLowerCase(java.util.Locale.ROOT).endsWith(".js");}
-            if(javascript){String source=text;if(source==null&&!streams.isEmpty())try(InputStream input=getContentResolver().openInputStream(streams.get(0))){source=new String(ScriptRepository.readStream(input,ScriptRepository.MAX_SCRIPT_BYTES),StandardCharsets.UTF_8);}if(source==null)throw new Exception("未收到 JavaScript 内容");JSONObject script=repository.save(new JSONObject().put("name",streams.isEmpty()?"导入的脚本":documentName(streams.get(0))).put("code",source));openScript=script.getString("id");runOpenScript=false;runOnUiThread(this::dispatchOpenScript);return;}
+            if(javascript){String source=text;if(source==null&&!streams.isEmpty())try(InputStream input=getContentResolver().openInputStream(streams.get(0))){source=new String(ScriptRepository.readStream(input,ScriptRepository.MAX_SCRIPT_BYTES),StandardCharsets.UTF_8);}if(source==null)throw new Exception("Не получен код JavaScript");JSONObject script=repository.save(new JSONObject().put("name",streams.isEmpty()?"Импортированный сценарий":documentName(streams.get(0))).put("code",source));openScript=script.getString("id");runOpenScript=false;runOnUiThread(this::dispatchOpenScript);return;}
             JSONObject args=new JSONObject();JSONArray texts=new JSONArray(),urls=new JSONArray(),images=new JSONArray(),files=new JSONArray();if(text!=null){texts.put(text);java.util.regex.Matcher links=java.util.regex.Pattern.compile("https?://[^\\s]+",java.util.regex.Pattern.CASE_INSENSITIVE).matcher(text);while(links.find())urls.put(links.group());}
             String folder="/documents/shared-"+UUID.randomUUID().toString();boolean madeFolder=false;
-            int index=0;for(Uri stream:streams){if(index>=20)throw new Exception("一次最多分享 20 个文件");String mime=getContentResolver().getType(stream);byte[] bytes;try(InputStream input=getContentResolver().openInputStream(stream)){if(input==null)throw new Exception("分享文件无法读取");bytes=ScriptRepository.readStream(input,16*1024*1024);}
-                if(mime!=null&&mime.startsWith("image/")){android.graphics.BitmapFactory.Options bounds=new android.graphics.BitmapFactory.Options();bounds.inJustDecodeBounds=true;android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.length,bounds);int sample=1;while(bounds.outWidth/sample>2048||bounds.outHeight/sample>2048)sample*=2;android.graphics.BitmapFactory.Options options=new android.graphics.BitmapFactory.Options();options.inSampleSize=sample;android.graphics.Bitmap bitmap=android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.length,options);if(bitmap==null)throw new Exception("图片无法解码");java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream();bitmap.compress(bitmap.hasAlpha()?android.graphics.Bitmap.CompressFormat.PNG:android.graphics.Bitmap.CompressFormat.JPEG,85,out);boolean alpha=bitmap.hasAlpha();bitmap.recycle();images.put(new JSONObject().put("base64",Base64.encodeToString(out.toByteArray(),Base64.NO_WRAP)).put("mimeType",alpha?"image/png":"image/jpeg"));}
+            int index=0;for(Uri stream:streams){if(index>=20)throw new Exception("За один раз можно передать не более 20 файлов");String mime=getContentResolver().getType(stream);byte[] bytes;try(InputStream input=getContentResolver().openInputStream(stream)){if(input==null)throw new Exception("Не удалось прочитать переданный файл");bytes=ScriptRepository.readStream(input,16*1024*1024);}
+                if(mime!=null&&mime.startsWith("image/")){android.graphics.BitmapFactory.Options bounds=new android.graphics.BitmapFactory.Options();bounds.inJustDecodeBounds=true;android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.length,bounds);int sample=1;while(bounds.outWidth/sample>2048||bounds.outHeight/sample>2048)sample*=2;android.graphics.BitmapFactory.Options options=new android.graphics.BitmapFactory.Options();options.inSampleSize=sample;android.graphics.Bitmap bitmap=android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.length,options);if(bitmap==null)throw new Exception("Не удалось декодировать изображение");java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream();bitmap.compress(bitmap.hasAlpha()?android.graphics.Bitmap.CompressFormat.PNG:android.graphics.Bitmap.CompressFormat.JPEG,85,out);boolean alpha=bitmap.hasAlpha();bitmap.recycle();images.put(new JSONObject().put("base64",Base64.encodeToString(out.toByteArray(),Base64.NO_WRAP)).put("mimeType",alpha?"image/png":"image/jpeg"));}
                 else{if(!madeFolder){repository.fileOperation(new JSONObject().put("op","createDirectory").put("path",folder));madeFolder=true;}String filename=sharedName(stream).replaceAll("[\\\\/:*?\"<>|]","_");String path=folder+"/"+(index+1)+"-"+filename;repository.fileOperation(new JSONObject().put("op","write").put("path",path).put("base64",Base64.encodeToString(bytes,Base64.NO_WRAP)));files.put(path);}index++;
             }
             args.put("plainTexts",texts).put("urls",urls).put("images",images).put("fileURLs",files);Object notification=launchArgs.opt("notification");if(notification!=null)args.put("notification",notification);launchArgs=args;launchConfig=new JSONObject().put("runsInActionExtension",true);
-            runOnUiThread(()->{try{JSONArray scripts=repository.list();String[] names=new String[scripts.length()];for(int i=0;i<scripts.length();i++)names[i]=scripts.getJSONObject(i).getString("name");new AlertDialog.Builder(this).setTitle("选择处理分享内容的脚本").setItems(names,(dialog,which)->{try{openScript=scripts.getJSONObject(which).getString("id");runOpenScript=true;dispatchOpenScript();}catch(Exception e){showError("无法运行",e.getMessage());}}).setNegativeButton("取消",null).show();}catch(Exception e){showError("无法打开",e.getMessage());}});
-        }catch(Exception error){showError("分享内容无法导入",errorMessage(error));}});
+            runOnUiThread(()->{try{JSONArray scripts=repository.list();String[] names=new String[scripts.length()];for(int i=0;i<scripts.length();i++)names[i]=scripts.getJSONObject(i).getString("name");new AlertDialog.Builder(this).setTitle("Выберите сценарий для обработки переданных данных").setItems(names,(dialog,which)->{try{openScript=scripts.getJSONObject(which).getString("id");runOpenScript=true;dispatchOpenScript();}catch(Exception e){showError("Не удалось запустить",e.getMessage());}}).setNegativeButton("Отмена",null).show();}catch(Exception e){showError("Не удалось открыть",e.getMessage());}});
+        }catch(Exception error){showError("Не удалось импортировать переданные данные",errorMessage(error));}});
     }
 
     private void dispatchOpenScript() {
@@ -362,7 +362,7 @@ public final class MainActivity extends Activity {
     private void nativeEvent(String id,JSONObject value){runOnUiThread(()->{if(!destroyed&&web!=null)web.evaluateJavascript("window.__nativeEvent&&window.__nativeEvent("+JSONObject.quote(id)+","+value+")",null);});}
     private void returnToCaller(JSONObject payload,boolean success){
         JSONObject parameters=runParameters.remove(payload.optString("runId"));if(parameters==null)return;String callback=parameters.optString(success?"x-success":"x-error","");if(callback.isEmpty())return;
-        try{Uri uri=Uri.parse(callback);String scheme=uri.getScheme();if(scheme==null||scheme.matches("(?i)javascript|data|file|content|intent"))throw new Exception("不支持的回调链接");Object output=success?payload.opt("output"):payload.optString("error","已停止");String result=output==null?"":output instanceof String?(String)output:output.toString();if(result.length()>12000)throw new Exception("回调结果过大，请使用文件导出或分享传递二进制结果");Intent intent=new Intent(Intent.ACTION_VIEW,uri.buildUpon().appendQueryParameter(success?"result":"errorMessage",result).build()).addCategory(Intent.CATEGORY_BROWSABLE);startActivity(intent);}catch(Exception error){showError("调用方回调无法打开",error.getMessage());}
+        try{Uri uri=Uri.parse(callback);String scheme=uri.getScheme();if(scheme==null||scheme.matches("(?i)javascript|data|file|content|intent"))throw new Exception("Неподдерживаемая ссылка обратного вызова");Object output=success?payload.opt("output"):payload.optString("error","Остановлено");String result=output==null?"":output instanceof String?(String)output:output.toString();if(result.length()>12000)throw new Exception("Результат обратного вызова слишком велик. Используйте экспорт файла или функцию отправки для передачи двоичных данных.");Intent intent=new Intent(Intent.ACTION_VIEW,uri.buildUpon().appendQueryParameter(success?"result":"errorMessage",result).build()).addCategory(Intent.CATEGORY_BROWSABLE);startActivity(intent);}catch(Exception error){showError("调用方回调Не удалось открыть",error.getMessage());}
     }
 
     private void complete(String id, boolean ok, Object value) {
@@ -439,7 +439,7 @@ public final class MainActivity extends Activity {
                 else{int flags=getWindow().getDecorView().getSystemUiVisibility();int light=View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;getWindow().getDecorView().setSystemUiVisibility(dark?flags&~light:flags|light);}resolve(id,true);break;
             }
             case "shortcut.pin":{
-                JSONObject script=repository.find(payload.getString("scriptId"));android.content.pm.ShortcutManager manager=(android.content.pm.ShortcutManager)getSystemService(SHORTCUT_SERVICE);if(!manager.isRequestPinShortcutSupported())throw new Exception("当前桌面不支持固定快捷方式");
+                JSONObject script=repository.find(payload.getString("scriptId"));android.content.pm.ShortcutManager manager=(android.content.pm.ShortcutManager)getSystemService(SHORTCUT_SERVICE);if(!manager.isRequestPinShortcutSupported())throw new Exception("Текущий лаунчер не поддерживает закрепление ярлыков");
                 Intent run=new Intent(this,MainActivity.class).setAction(Intent.ACTION_VIEW).putExtra("fromHomeScreen",true).setData(Uri.parse("scriptable-android://run?id="+Uri.encode(script.getString("id"))));
                 android.content.pm.ShortcutInfo info=new android.content.pm.ShortcutInfo.Builder(this,"script-"+script.getString("id")).setShortLabel(script.getString("name")).setIcon(android.graphics.drawable.Icon.createWithResource(this,R.mipmap.ic_launcher_v2)).setIntent(run).build();resolve(id,manager.requestPinShortcut(info,null));break;
             }
@@ -643,14 +643,14 @@ public final class MainActivity extends Activity {
 
     private void scheduleNotification(String id, JSONObject payload) throws Exception {
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            if(notificationId!=null)throw new Exception("已有通知权限请求正在打开");
+            if(notificationId!=null)throw new Exception("Запрос разрешения на уведомления уже открыт");
             notificationId=id;notificationPayload=payload;
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},NOTIFICATION_PERMISSION);return;
         }
         postNotification(id,payload);
     }
     private void postNotification(String id, JSONObject payload) throws Exception {
-        if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)throw new SecurityException("需要通知权限");
+        if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)throw new SecurityException("Требуется разрешение на уведомления");
         resolve(id,ScriptNotifications.schedule(this,payload));
     }
 
