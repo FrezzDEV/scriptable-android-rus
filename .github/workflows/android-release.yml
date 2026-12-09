@@ -54,7 +54,9 @@ jobs:
           java-version: '17'
 
       - name: Настроить Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
 
       - name: Установить Android SDK 36 и Build Tools
         run: sdkmanager "platforms;android-36" "build-tools;35.0.0"
