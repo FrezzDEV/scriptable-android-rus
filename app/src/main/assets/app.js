@@ -57,15 +57,15 @@
   const native = () => Boolean(window.Host && Host.isNative);
   const uniqueId = () => 's-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
   function cleanScript(data) {
-    if (!data || typeof data.code !== 'string') throw new Error('Не удалось найти корректный сценарий JavaScript');
+    if (!data || typeof data.code !== 'string') throw new Error('Не найден корректный сценарий JavaScript');
     return { id: String(data.id || uniqueId()), name: String(data.name || 'Безымянный сценарий').slice(0, 100), code: data.code, color: validColor(data.color), icon: paths[data.icon] ? data.icon : 'code', updatedAt: Number(data.updatedAt) || Date.now() };
   }
   function hostSync(action, payload) {
-    if (!window.Host || typeof Host.sync !== 'function') throw new Error('Соединение с приложением ещё не готово');
+    if (!window.Host || typeof Host.sync !== 'function') throw new Error('Соединение с приложением не готово');
     return Host.sync(action, payload || {});
   }
   function hostCall(action, payload) {
-    if (!window.Host || typeof Host.call !== 'function') return Promise.reject(new Error('Соединение с приложением ещё не готово'));
+    if (!window.Host || typeof Host.call !== 'function') return Promise.reject(new Error('Соединение с приложением не готово'));
     return Host.call(action, payload || {});
   }
   function notify(message) {
@@ -84,7 +84,7 @@
   }
   themeMedia.addEventListener ? themeMedia.addEventListener('change', applySettings) : themeMedia.addListener(applySettings);
   function navRender() {
-    const tabs = [['scripts', 'grid', 'Сценарий'], ['examples', 'spark', 'Примеры'], ['docs', 'book', 'Документация'], ['settings', 'settings', 'Настройки']];
+    const tabs = [['scripts', 'grid', 'сценарий'], ['examples', 'spark', 'пример'], ['docs', 'book', 'документация'], ['settings', 'settings', 'настройки']];
     nav.innerHTML = tabs.map(([id, symbol, label]) => '<button class="nav-item' + (state.tab === id ? ' active' : '') + '" data-tab="' + id + '" aria-current="' + (state.tab === id ? 'page' : 'false') + '"><span class="nav-icon">' + icon(symbol) + '</span><span>' + label + '</span></button>').join('');
     nav.querySelectorAll('[data-tab]').forEach(button => button.onclick = () => navigate(button.dataset.tab));
   }
@@ -111,17 +111,17 @@
   }
   function relativeTime(timestamp) {
     const diff = Math.max(0, Date.now() - timestamp);
-    if (diff < 60 * 1000) return 'Только что изменён';
-    if (diff < 3600 * 1000) return Math.floor(diff / 60000) + ' мин. назад';
-    if (diff < 86400 * 1000) return Math.floor(diff / 3600000) + ' ч. назад';
-    if (diff < 7 * 86400 * 1000) return Math.floor(diff / 86400000) + ' дн. назад';
+    if (diff < 60 * 1000) return '刚刚Изменить';
+    if (diff < 3600 * 1000) return Math.floor(diff / 60000) + ' 分钟前';
+    if (diff < 86400 * 1000) return Math.floor(diff / 3600000) + ' небольшой时前';
+    if (diff < 7 * 86400 * 1000) return Math.floor(diff / 86400000) + ' 天前';
     return new Date(timestamp).toLocaleDateString('ru-RU', { month: 'short', day: 'numeric' });
   }
   function card(script) {
-    return '<article class="script-card" style="--card-color:' + validColor(script.color) + '"><button class="card-open" data-open="' + escape(script.id) + '" aria-label="Изменить: ' + escape(script.name) + '"><span class="card-icon">' + icon(script.icon) + '</span><span class="card-title">' + escape(script.name) + '</span><span class="card-meta">' + relativeTime(script.updatedAt) + '</span></button><div class="card-actions"><span class="card-tag">JAVASCRIPT</span><div class="card-action-group"><button class="icon-button" data-options="' + escape(script.id) + '" aria-label="' + escape(script.name) + ' — дополнительные действия">' + icon('more') + '</button><button class="icon-button card-run" data-run="' + escape(script.id) + '" aria-label="Запустить: ' + escape(script.name) + '">' + icon('play') + '</button></div></div></article>';
+    return '<article class="script-card" style="--card-color:' + validColor(script.color) + '"><button class="card-open" data-open="' + escape(script.id) + '" aria-label="Изменить ' + escape(script.name) + '"><span class="card-icon">' + icon(script.icon) + '</span><span class="card-title">' + escape(script.name) + '</span><span class="card-meta">' + relativeTime(script.updatedAt) + '</span></button><div class="card-actions"><span class="card-tag">JAVASCRIPT</span><div class="card-action-group"><button class="icon-button" data-options="' + escape(script.id) + '" aria-label="' + escape(script.name) + ' 的更多选项">' + icon('more') + '</button><button class="icon-button card-run" data-run="' + escape(script.id) + '" aria-label="Запустить ' + escape(script.name) + '">' + icon('play') + '</button></div></div></article>';
   }
   function renderScripts() {
-    main.innerHTML = '<section class="page">' + top('我的Сценарий', 'Немного JavaScript — и повседневные задачи проще.', '<button id="add-script" class="add-button" aria-label="新建Сценарий">' + icon('plus') + '</button>') + '<div class="toolbar"><label class="search-wrap">' + icon('search') + '<input id="script-search" type="search" placeholder="搜索你的Сценарий" aria-label="搜索Сценарий" value="' + escape(state.query) + '"></label><select class="sort-select" id="script-sort" aria-label="Сценарий排序"><option value="updated">Недавно изменённые</option><option value="name">По названию</option><option value="created">По дате создания</option></select><button id="import-script" class="sort-button" aria-label="Импортировать файл JavaScript" title="ИмпортироватьСценарий">' + icon('download') + '</button></div><div class="section-line"><span class="section-eyebrow">МОЯ КОЛЛЕКЦИЯ</span><span id="script-count" class="section-count"></span></div><div id="scripts-grid" class="scripts-grid"></div><div class="getting-started"><span class="hint-icon">' + icon('bolt') + '</span><div><h3>Начните с небольшой идеи</h3><p>查看可Запустить的Примеры，写下你的第一个Сценарий。</p></div><button id="explore-examples" class="text-button">探索Примеры' + icon('arrow') + '</button></div><p class="footer-caption">СОЗДАНО ВАМИ · НА JAVA­SCRIPT</p></section>';
+    main.innerHTML = '<section class="page">' + top('Мои сценарии', 'Немного JavaScript — и повседневные задачи проще.', '<button id="add-script" class="add-button" aria-label="Создать сценарий">' + icon('plus') + '</button>') + '<div class="toolbar"><label class="search-wrap">' + icon('search') + '<input id="script-search" type="search" placeholder="Поиск сценариев" aria-label="Поиск сценариев" value="' + escape(state.query) + '"></label><select class="sort-select" id="script-sort" aria-label="Сортировка сценариев"><option value="updated">Недавно изменённые</option><option value="name">По названию</option><option value="created">По порядку создания</option></select><button id="import-script" class="sort-button" aria-label="Импортировать файл JavaScript" title="Импортировать сценарий">' + icon('download') + '</button></div><div class="section-line"><span class="section-eyebrow">МОЯ КОЛЛЕКЦИЯ</span><span id="script-count" class="section-count"></span></div><div id="scripts-grid" class="scripts-grid"></div><div class="getting-started"><span class="hint-icon">' + icon('bolt') + '</span><div><h3>Начните с небольшой идеи</h3><p>Посмотрите готовые примеры и создайте свой первый сценарий.</p></div><button id="explore-examples" class="text-button">Открыть примеры' + icon('arrow') + '</button></div><p class="footer-caption">СОЗДАНО ВАМИ · НА JAVASCRIPT</p></section>';
     document.getElementById('script-search').oninput = event => { state.query = event.target.value; updateCards(); };
     document.getElementById('script-sort').value = state.sort;
     document.getElementById('script-sort').onchange = event => { state.sort = event.target.value; updateCards(); };
@@ -134,28 +134,28 @@
     const list = state.scripts.filter(script => script.name.toLowerCase().includes(state.query.trim().toLowerCase()));
     if (state.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'ru-RU'));
     if (state.sort === 'updated') list.sort((a, b) => b.updatedAt - a.updatedAt);
-    document.getElementById('script-count').textContent = list.length + ' 个Сценарий';
+    document.getElementById('script-count').textContent = list.length + ' 个сценарий';
     const grid = document.getElementById('scripts-grid');
-    grid.innerHTML = list.length ? list.map(card).join('') : '<div class="empty-state">' + icon(state.query ? 'search' : 'code') + '<h3>' + (state.query ? '没有找到Сценарий' : 'Ваша идея начинается здесь') + '</h3><p>' + (state.query ? 'Попробуйте другой запрос.' : '新建Сценарий，或从Примеры中挑选一个。') + '</p>' + (state.query ? '' : '<button class="primary-button" id="empty-add">' + icon('plus') + '新建Сценарий</button>') + '</div>';
+    grid.innerHTML = list.length ? list.map(card).join('') : '<div class="empty-state">' + icon(state.query ? 'search' : 'code') + '<h3>' + (state.query ? 'Сценарии не найдены' : 'Ваша идея начинается здесь') + '</h3><p>' + (state.query ? 'Попробуйте другие ключевые слова.' : 'Создайте сценарий или выберите готовый пример.') + '</p>' + (state.query ? '' : '<button class="primary-button" id="empty-add">' + icon('plus') + 'Создать сценарий</button>') + '</div>';
     grid.querySelectorAll('[data-open]').forEach(button => button.onclick = () => openScript(button.dataset.open));
     grid.querySelectorAll('[data-options]').forEach(button => button.onclick = () => scriptMenu(button.dataset.options));
     grid.querySelectorAll('[data-run]').forEach(button => button.onclick = () => openScript(button.dataset.run, true));
     if (document.getElementById('empty-add')) document.getElementById('empty-add').onclick = () => scriptProperties(null);
   }
   function renderExamples() {
-    main.innerHTML = '<section class="page">' + top('灵感与Примеры', '无需从零开始，把灵感变成你的Сценарий。') + '<div class="gallery-hero"><div><h2>小Сценарий，大用途。</h2><p>Читайте файлы, получайте данные и создавайте виджеты.<br>Импортируйте пример, чтобы изменить и запустить его.</p></div><span class="hero-code">{ }</span></div><div class="section-line"><span class="section-eyebrow">ИДЕИ ДЛЯ ЭКСПЕРИМЕНТОВ</span><span class="section-count">' + state.examples.length + ' 个Примеры</span></div><div class="example-grid">' + state.examples.map((item, index) => '<article class="example-card" style="--card-color:' + validColor(item.color) + '"><div class="example-title"><span class="card-icon" style="color:' + validColor(item.color) + ';background:color-mix(in srgb,' + validColor(item.color) + ' 12%,var(--surface))">' + icon(item.icon) + '</span><h3>' + escape(item.name) + '</h3></div><p>' + escape(item.description || '') + '</p><div class="example-footer"><span class="pill">' + escape(item.category || '入门Примеры') + '</span><button class="import-example" data-example="' + index + '">' + icon('plus') + 'ИмпортироватьСценарий</button></div></article>').join('') + '</div><p class="small-note">Примеры会Сохранить为独立副本，Импортировать后由你点击Запустить。联网Примеры需要网络Подключить。</p></section>';
+    main.innerHTML = '<section class="page">' + top('Идеи и примеры', 'Не начинайте с нуля — превратите идею в собственный сценарий.') + '<div class="gallery-hero"><div><h2>Небольшой сценарий — большие возможности.</h2><p>Читайте файлы, получайте данные и создавайте виджеты.<br>После импорта их можно редактировать и запускать.</p></div><span class="hero-code">{ }</span></div><div class="section-line"><span class="section-eyebrow">ИДЕИ ДЛЯ ЭКСПЕРИМЕНТОВ</span><span class="section-count">' + state.examples.length + ' 个пример</span></div><div class="example-grid">' + state.examples.map((item, index) => '<article class="example-card" style="--card-color:' + validColor(item.color) + '"><div class="example-title"><span class="card-icon" style="color:' + validColor(item.color) + ';background:color-mix(in srgb,' + validColor(item.color) + ' 12%,var(--surface))">' + icon(item.icon) + '</span><h3>' + escape(item.name) + '</h3></div><p>' + escape(item.description || '') + '</p><div class="example-footer"><span class="pill">' + escape(item.category || '入门пример') + '</span><button class="import-example" data-example="' + index + '">' + icon('plus') + 'Импортировать сценарий</button></div></article>').join('') + '</div><p class="small-note">Примеры сохраняются как отдельные копии. После импорта запустите сценарий вручную. Для сетевых примеров требуется подключение к интернету.</p></section>';
     main.querySelectorAll('[data-example]').forEach(button => button.onclick = () => {
       const example = state.examples[Number(button.dataset.example)];
       const script = cleanScript(Object.assign({}, example, { id: uniqueId(), updatedAt: Date.now(), name: uniqueName(example.name) }));
-      if (saveScript(script)) { notify('已添加到我的Сценарий'); openScript(script.id); }
+      if (saveScript(script)) { notify('Добавлено в мои сценарии'); openScript(script.id); }
     });
   }
   function renderDocs() {
-    main.innerHTML = '<section class="page">' + top('API Документация', '随手查阅，离线也能写Сценарий。') + '<div class="notice"><strong>Независимая реализация для Android</strong><br>Ниже перечислены API, поддерживаемые приложением, и их ограничения. Поддерживается часть синтаксиса Scriptable; функции, доступные только в iOS, и полный набор официальных API пока не реализованы.</div><div class="docs-list">' + state.docs.map((doc, index) => '<article class="doc-item" id="doc-' + index + '"><button class="doc-summary" data-doc="' + index + '" aria-expanded="false"><span class="doc-initial">' + escape(doc.name.slice(0, 2)) + '</span><span><span class="doc-name">' + escape(doc.name) + '</span><span class="doc-subtitle" style="display:block">' + escape(doc.description) + '</span></span>' + icon('down') + '</button><div class="doc-body"><p>' + escape(doc.detail || doc.description) + '</p><pre class="code-block">' + escape(doc.code) + '</pre><p class="doc-limit">' + escape(doc.limit || '') + '</p><button class="secondary-button doc-run" data-doc-copy="' + index + '">' + icon('code') + '创建ПримерыСценарий</button></div></article>').join('') + '</div><div class="notice" style="margin-top:19px"><strong>Пока не поддерживается</strong><br>Siri、iCloud、照片图库、日历、定位与 iOS 系统控件；桌面Виджет暂不定时ЗапуститьСценарий。需要更新内容时，请重新Запустить并固定Виджет。</div><a class="source-link" href="https://docs.scriptable.app/" target="_blank" rel="noopener noreferrer">原版 Scriptable Документация' + icon('external') + '</a></section>';
+    main.innerHTML = '<section class="page">' + top('Документация API', 'Справочник всегда под рукой — пишите сценарии даже без интернета.') + '<div class="notice"><strong>Независимая реализация для Android</strong><br>Ниже перечислены API, поддерживаемые приложением, и их ограничения. Поддерживается часть синтаксиса Scriptable; функции iOS и полный набор официальных API пока не реализованы.</div><div class="docs-list">' + state.docs.map((doc, index) => '<article class="doc-item" id="doc-' + index + '"><button class="doc-summary" data-doc="' + index + '" aria-expanded="false"><span class="doc-initial">' + escape(doc.name.slice(0, 2)) + '</span><span><span class="doc-name">' + escape(doc.name) + '</span><span class="doc-subtitle" style="display:block">' + escape(doc.description) + '</span></span>' + icon('down') + '</button><div class="doc-body"><p>' + escape(doc.detail || doc.description) + '</p><pre class="code-block">' + escape(doc.code) + '</pre><p class="doc-limit">' + escape(doc.limit || '') + '</p><button class="secondary-button doc-run" data-doc-copy="' + index + '">' + icon('code') + 'Создатьпримерсценарий</button></div></article>').join('') + '</div><div class="notice" style="margin-top:19px"><strong>Пока не поддерживается</strong><br>Siri、iCloud、фотогалерея、календарь、геолокацияи iOS системные элементы управления；главного экранаВиджетпоканепо расписаниюЗапустить сценарий。требуетсяобновитьсодержимое时，请сноваЗапуститьизакрепитьВиджет。</div><a class="source-link" href="https://docs.scriptable.app/" target="_blank" rel="noopener noreferrer">Официальная документация Scriptable' + icon('external') + '</a></section>';
     const notices = main.querySelectorAll('.notice');
-    if (notices[0]) notices[0].innerHTML = '<strong>Сценарий API 与 Android 原生能力</strong><br>离线查阅Примеры与使用方法。各项说明列出实际支持范围、所需权限与平台差异。';
-    if (notices[1]) notices[1].innerHTML = '<strong>Кроссплатформенная адаптация</strong><br>系统交互遵循 Android；Значок使用原创或开源替代，云文件通过系统文件选择器Подключить目录。桌面组件、权限和后台Запустить以设备中的实际Настройки为准。';
-    if (notices[0]) notices[0].insertAdjacentHTML('beforebegin', '<label class="search-wrap docs-search">' + icon('search') + '<input id="doc-search" type="search" placeholder="Поиск API, например DrawContext" aria-label="搜索 API Документация"></label>');
+    if (notices[0]) notices[0].innerHTML = '<strong>API сценариев и возможности Android</strong><br>Изучайте примеры и инструкции офлайн. В описаниях указаны поддерживаемые функции, необходимые разрешения и различия платформ.';
+    if (notices[1]) notices[1].innerHTML = '<strong>Кроссплатформенная адаптация</strong><br>Системные функции адаптированы под Android. Используются оригинальные или открытые значки, а облачные папки подключаются через системный выбор файлов. Виджеты, разрешения и фоновая работа зависят от настроек устройства.';
+    if (notices[0]) notices[0].insertAdjacentHTML('beforebegin', '<label class="search-wrap docs-search">' + icon('search') + '<input id="doc-search" type="search" placeholder="Поиск API, например DrawContext" aria-label="Поиск по документации API"></label>');
     const search = document.getElementById('doc-search');
     state.docs.forEach((doc, index) => {
       const body = document.querySelector('#doc-' + index + ' .doc-body'); if (!body || !Array.isArray(doc.members)) return;
@@ -169,25 +169,25 @@
     main.querySelectorAll('[data-doc]').forEach(button => button.onclick = () => { const expanded = document.getElementById('doc-' + button.dataset.doc).classList.toggle('expanded'); button.setAttribute('aria-expanded', String(expanded)); });
     main.querySelectorAll('[data-doc-copy]').forEach(button => button.onclick = () => {
       const doc = state.docs[Number(button.dataset.docCopy)];
-      const script = cleanScript({ id: uniqueId(), name: uniqueName(doc.name + ' Примеры'), code: doc.code, color: colors[0], icon: 'book', updatedAt: Date.now() });
+      const script = cleanScript({ id: uniqueId(), name: uniqueName(doc.name + ' пример'), code: doc.code, color: colors[0], icon: 'book', updatedAt: Date.now() });
       if (saveScript(script)) openScript(script.id);
     });
   }
   function renderSettings() {
-    main.innerHTML = '<section class="page settings-page">' + top('Настройки', 'Настройте приложение под себя.') + '<p class="settings-title">ВНЕШНИЙ ВИД</p><div class="settings-group"><div class="settings-row">' + icon('sun') + '<span class="settings-row-label">Тема<small>Выберите оформление рабочего пространства</small></span><select id="theme-setting" aria-label="Тема"><option value="auto">Как в системе</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></div><div class="settings-row">' + icon('font') + '<span class="settings-row-label">Размер шрифта редактора<small>Настройте удобный размер текста</small></span><select id="font-setting" aria-label="Размер шрифта редактора">' + [11, 12, 13, 14, 15, 16, 18, 20].map(size => '<option value="' + size + '">' + size + ' px</option>').join('') + '</select></div></div><p class="settings-title">YOUR SCRIPTS · Сценарий</p><div class="settings-group"><div class="settings-row">' + icon('download') + '<span class="settings-row-label">Импортировать JavaScript<small>从本地 .js 文件创建一个新Сценарий</small></span><button id="settings-import">Импортировать</button></div><div class="settings-row">' + icon('folder') + '<span class="settings-row-label">Локальное хранилище<small>Сценарий会自动Сохранить在此设备；导出文件可备份</small></span><span class="pill">' + state.scripts.length + ' 个</span></div></div><p class="settings-title">О ПРИЛОЖЕНИИ</p><div class="about-box"><span class="brand-mark">' + icon('code') + '</span><h3>Scriptable Android</h3><p>用 JavaScript 构建属于你的日常工具。<br>受 Scriptable 启发的 Независимая реализация для Android，<br>与原版开发者无关联。</p><div class="about-version">0.1.0 · ВЕРСИЯ ДЛЯ ANDROID</div></div><p class="small-note">支持Сценарий编辑、隔离执行、网络请求、本地文件、弹窗、Предпросмотр与桌面Виджет。浏览器Предпросмотр中的系统能力受限，安装 Android приложение后可使用原生能力。</p><button id="show-limits" class="text-button" style="margin:10px auto">Посмотреть список возможностей' + icon('arrow') + '</button></section>';
+    main.innerHTML = '<section class="page settings-page">' + top('настройки', 'Настройте приложение под себя.') + '<p class="settings-title">ВНЕШНИЙ ВИД</p><div class="settings-group"><div class="settings-row">' + icon('sun') + '<span class="settings-row-label">Тема<small>Выберите цветовую схему рабочего пространства</small></span><select id="theme-setting" aria-label="Тема"><option value="auto">Как в系统</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></div><div class="settings-row">' + icon('font') + '<span class="settings-row-label">Размер шрифта редактора<small>Настройте комфортный размер текста</small></span><select id="font-setting" aria-label="Размер шрифта редактора">' + [11, 12, 13, 14, 15, 16, 18, 20].map(size => '<option value="' + size + '">' + size + ' px</option>').join('') + '</select></div></div><p class="settings-title">МОИ СЦЕНАРИИ</p><div class="settings-group"><div class="settings-row">' + icon('download') + '<span class="settings-row-label">Импорт JavaScript<small>Создать сценарий из локального файла .js</small></span><button id="settings-import">Импортировать</button></div><div class="settings-row">' + icon('folder') + '<span class="settings-row-label">Локальное хранилище<small>Сценарии автоматически сохраняются на этом устройстве. Экспортируйте их для резервного копирования.</small></span><span class="pill">' + state.scripts.length + ' 个</span></div></div><p class="settings-title">О ПРИЛОЖЕНИИ</p><div class="about-box"><span class="brand-mark">' + icon('code') + '</span><h3>Scriptable Android</h3><p>Создавайте собственные повседневные инструменты на JavaScript.<br>Независимое приложение для Android, вдохновлённое Scriptable.<br>Не связано с разработчиками оригинального приложения.</p><div class="about-version">0.1.0 · ВЕРСИЯ ДЛЯ ANDROID</div></div><p class="small-note">Поддерживаются редактирование и изолированный запуск сценариев, сетевые запросы, локальные файлы, диалоговые окна, предпросмотр и виджеты. В браузерной версии системные функции ограничены; нативные возможности доступны в приложении Android.</p><button id="show-limits" class="text-button" style="margin:10px auto">Посмотреть список возможностей' + icon('arrow') + '</button></section>';
     const about = main.querySelector('.about-box');
     if (about) {
-      about.previousElementSibling.insertAdjacentHTML('beforebegin', '<p class="settings-title">АВТОМАТИЗАЦИЯ</p><div class="settings-group"><div class="settings-row">' + icon('widget') + '<span class="settings-row-label">Обновить виджеты<small>Запустить已配置的组件Сценарий，更新主屏幕内容</small></span><button id="widget-refresh">Обновить</button></div><div class="settings-row">' + icon('clock') + '<span class="settings-row-label">Расписание и фоновая работа<small>打开系统定时权限，管理后台Обновить</small></span><button id="alarm-settings">Настройки</button></div></div><p class="settings-title">ОБЛАКО И РЕЗЕРВНЫЕ КОПИИ</p><div class="settings-group"><div class="settings-row">' + icon('cloud') + '<span class="settings-row-label">Подключить облачную папку<small>Подключить облачное хранилище или локальную папку через системный выбор файлов Android</small></span><button id="cloud-connect">Подключить</button></div><div class="settings-row">' + icon('sync') + '<span class="settings-row-label">Синхронизировать<small>Синхронизировать已Подключить目录与приложение中的文件副本</small></span><button id="cloud-sync">Синхронизировать</button></div></div>');
+      about.previousElementSibling.insertAdjacentHTML('beforebegin', '<p class="settings-title">АВТОМАТИЗАЦИЯ</p><div class="settings-group"><div class="settings-row">' + icon('widget') + '<span class="settings-row-label">Обновить виджеты<small>Запустить настроенные сценарии виджетов и обновить главный экран</small></span><button id="widget-refresh">Обновить</button></div><div class="settings-row">' + icon('clock') + '<span class="settings-row-label">Расписание и фоновая работа<small>Открыть системные настройки расписания и фонового обновления</small></span><button id="alarm-settings">настройки</button></div></div><p class="settings-title">ОБЛАКО И РЕЗЕРВНЫЕ КОПИИ</p><div class="settings-group"><div class="settings-row">' + icon('cloud') + '<span class="settings-row-label">Подключить облачную папку<small>Подключить облачное хранилище или локальную папку через системный выбор файлов Android</small></span><button id="cloud-connect">подключение</button></div><div class="settings-row">' + icon('sync') + '<span class="settings-row-label">Синхронизировать<small>Синхронизировать подключённую папку с копиями файлов в приложении</small></span><button id="cloud-sync">синхронизация</button></div></div>');
       about.querySelector('.about-version').textContent = '0.2.1 · ВЕРСИЯ ДЛЯ ANDROID';
       about.querySelector('.brand-mark').innerHTML = '<img src="brand/app-icon-v2.png" width="62" height="62" alt="Scriptable Android Значок" decoding="async">';
     }
-    for (const [id, action, success] of [['cloud-connect', 'cloud.configure', '云盘Настройки已更新'], ['cloud-sync', 'cloud.sync', 'Синхронизировать完成'], ['widget-refresh', 'widget.refresh', 'Виджет已Обновить'], ['alarm-settings', 'alarm.settings', '已打开系统定时Настройки']]) {
+    for (const [id, action, success] of [['cloud-connect', 'cloud.configure', 'Настройки облачного хранилища обновлены'], ['cloud-sync', 'cloud.sync', 'Синхронизация завершена'], ['widget-refresh', 'widget.refresh', 'Виджеты обновлены'], ['alarm-settings', 'alarm.settings', 'Открыты системные настройки расписания']]) {
       const button = document.getElementById(id); if (!button) continue;
       button.onclick = async () => {
         if (!native()) return notify('Эта функция доступна после установки приложения Android');
         button.disabled = true;
         try { const result = await hostCall(action, {}); if (!result?.cancelled) notify(result?.message || success); }
-        catch (error) { notify(error.message || 'Не удалось выполнить действие. Попробуйте ещё раз'); }
+        catch (error) { notify(error.message || 'Не удалось выполнить действие. Попробуйте ещё раз.'); }
         finally { button.disabled = false; }
       };
     }
@@ -205,7 +205,7 @@
       hostSync('settings.set', Object.assign({}, state.settings, change));
       Object.assign(state.settings, change);
       applySettings();
-    } catch (error) { notify('НастройкиНе удалось сохранить: ' + error.message); renderSettings(); }
+    } catch (error) { notify('Не удалось сохранить настройки: ' + error.message); renderSettings(); }
   }
   function saveScript(script, quiet) {
     try {
@@ -242,7 +242,7 @@
   function renderEditor() {
     const script = getScript(state.currentId);
     if (!script) return navigate('scripts');
-    main.innerHTML = '<section class="editor-screen"><header class="editor-head"><button id="editor-back" class="editor-back" aria-label="返回Сценарий">' + icon('back') + '</button><div class="editor-title"><h2 id="editor-name">' + escape(script.name) + '</h2><div id="save-status" class="save-status"><span class="save-dot"></span>Сохранено автоматически</div></div><button id="editor-run" class="editor-run">' + icon('play') + '<span>Запустить</span></button><button id="editor-more" class="editor-more" aria-label="Сценарий选项">' + icon('more') + '</button></header><div class="editor-strip"><span class="script-language"><span class="js-dot"></span>JavaScript</span><span id="cursor-position">Стр 1, Стл 1</span></div><div class="editor-area"><div class="line-numbers" aria-hidden="true"><div id="line-number-content" class="line-number-content"></div></div><textarea id="code-input" class="code-input" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Редактор кода JavaScript"></textarea></div><div class="editor-accessory" aria-label="Быстрые инструменты редактирования"><button data-insert="  " aria-label="Вставить два пробела">⇥ Tab</button><button data-pair="()">( )</button><button data-pair="{}">{ }</button><button data-pair="[]">[ ]</button><button data-pair="&quot;&quot;">&quot; &quot;</button><button data-insert=";">;</button><button data-insert="=">=</button><button data-insert="// ">//</button><button data-insert="await ">await</button><button data-insert="console.log()">log</button></div><section id="output-panel" class="output-panel"><div class="output-header"><button id="output-toggle" class="output-toggle">' + icon('down') + 'Результат выполнения</button><span id="output-indicator" class="output-indicator"></span><span id="output-state" class="output-state"></span><div class="output-actions"><button id="output-clear">Очистить</button></div></div><div id="output-tabs" class="output-tabs"></div><div id="output-content" class="output-content"></div></section></section>';
+    main.innerHTML = '<section class="editor-screen"><header class="editor-head"><button id="editor-back" class="editor-back" aria-label="Вернуться к сценариям">' + icon('back') + '</button><div class="editor-title"><h2 id="editor-name">' + escape(script.name) + '</h2><div id="save-status" class="save-status"><span class="save-dot"></span>Сохранено автоматически</div></div><button id="editor-run" class="editor-run">' + icon('play') + '<span>Запустить</span></button><button id="editor-more" class="editor-more" aria-label="Действия со сценарием">' + icon('more') + '</button></header><div class="editor-strip"><span class="script-language"><span class="js-dot"></span>JavaScript</span><span id="cursor-position">Стр. 1, Столб. 1</span></div><div class="editor-area"><div class="line-numbers" aria-hidden="true"><div id="line-number-content" class="line-number-content"></div></div><textarea id="code-input" class="code-input" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Редактор кода JavaScript"></textarea></div><div class="editor-accessory" aria-label="Быстрые инструменты редактирования"><button data-insert="  " aria-label="Вставить два пробела">⇥ Tab</button><button data-pair="()">( )</button><button data-pair="{}">{ }</button><button data-pair="[]">[ ]</button><button data-pair="&quot;&quot;">&quot; &quot;</button><button data-insert=";">;</button><button data-insert="=">=</button><button data-insert="// ">//</button><button data-insert="await ">await</button><button data-insert="console.log()">log</button></div><section id="output-panel" class="output-panel"><div class="output-header"><button id="output-toggle" class="output-toggle">' + icon('down') + 'Результат выполнения</button><span id="output-indicator" class="output-indicator"></span><span id="output-state" class="output-state"></span><div class="output-actions"><button id="output-clear">清空</button></div></div><div id="output-tabs" class="output-tabs"></div><div id="output-content" class="output-content"></div></section></section>';
     const input = document.getElementById('code-input');
     input.value = script.code;
     const editorArea = main.querySelector('.editor-area');
@@ -300,8 +300,8 @@
       }
       if (variables[owner]) { type = variables[owner]; instance = true; }
       const doc = state.docs.find(item => item.name === type);
-      candidates = (doc?.members || []).filter(member => !member.startsWith('-new ') && (instance ? !member.startsWith('+') : !member.startsWith('-'))).map(member => ({ name: member.replace(/^[+-]/, ''), detail: member.startsWith('+') || member.startsWith('-') ? 'Метод · ' + type : 'Свойство · ' + type }));
-    } else if (prefix.length >= 2) candidates = [...new Set([...state.docs.map(doc => doc.name), ...syntaxAPIs])].map(name => ({ name, detail: state.docs.find(doc => doc.name === name)?.description || 'Глобальный объект JavaScript' }));
+      candidates = (doc?.members || []).filter(member => !member.startsWith('-new ') && (instance ? !member.startsWith('+') : !member.startsWith('-'))).map(member => ({ name: member.replace(/^[+-]/, ''), detail: member.startsWith('+') || member.startsWith('-') ? '方法 · ' + type : 'Свойство · ' + type }));
+    } else if (prefix.length >= 2) candidates = [...new Set([...state.docs.map(doc => doc.name), ...syntaxAPIs])].map(name => ({ name, detail: state.docs.find(doc => doc.name === name)?.description || 'JavaScript 全局' }));
     const matches = candidates.filter(item => item.name.toLowerCase().startsWith(prefix.toLowerCase()) && item.name !== prefix).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 4);
     hideCompletion(); if (!matches.length) return;
     Object.assign(completion, { items: matches, selected: -1, start: input.selectionStart - prefix.length, end: input.selectionStart, prefix });
@@ -422,11 +422,11 @@
     const running = Boolean(window.ScriptRunner && ScriptRunner.isRunning());
     button.classList.toggle('running', running);
     button.innerHTML = icon(running ? 'stop' : 'play') + '<span>' + (running ? 'Остановить' : 'Запустить') + '</span>';
-    button.setAttribute('aria-label', running ? 'ОстановитьЗапуститьСценарий' : 'ЗапуститьСценарий');
+    button.setAttribute('aria-label', running ? 'Остановить выполнение сценария' : 'Запустить сценарий');
   }
   async function runCurrent() {
-    if (!window.ScriptRunner) return notify('СценарийЗапустить器未就绪');
-    if (ScriptRunner.isRunning()) return notify('已有Сценарий正在Запустить，请先Остановить');
+    if (!window.ScriptRunner) return notify('Среда выполнения сценариев ещё не готова');
+    if (ScriptRunner.isRunning()) return notify('Другой сценарий уже выполняется. Сначала остановите его.');
     if (!flushSave()) return;
     const script = getScript(state.currentId);
     if (!script) return;
@@ -455,9 +455,9 @@
       try{
         const latest=hostSync('repo.list',{}).map(cleanScript),current=latest.find(item=>item.id===state.currentId),input=document.getElementById('code-input');
         state.scripts=latest;
-        if(!current){notify('Сценарий库已由Сценарий更新');navigate('scripts');}
+        if(!current){notify('Библиотека сценариев обновлена выполняемым сценарием');navigate('scripts');}
         else if(input&&input.value===script.code&&input.value!==current.code){input.value=current.code;input.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('editor-name').textContent=current.name;}
-      }catch(error){notify('Сценарий库更新失败：'+error.message);}
+      }catch(error){notify('Не удалось обновить библиотеку сценариев: '+error.message);}
     } catch (error) {
       state.runState = 'error';
       const message = error.message || String(error);
@@ -469,12 +469,12 @@
     const panel = document.getElementById('output-panel');
     if (!panel) return;
     panel.classList.toggle('output-closed', !state.outputOpen);
-    const statuses = { idle: '等待Запустить', running: 'Запустить中', done: 'Завершено', error: 'Запустить失败', stopped: '已Остановить' };
+    const statuses = { idle: 'Ожидание запуска', running: 'Выполняется', done: 'Завершено', error: 'Ошибка выполнения', stopped: 'Остановлено' };
     document.getElementById('output-state').textContent = statuses[state.runState] || state.runState;
     document.getElementById('output-indicator').className = 'output-indicator ' + (state.runState === 'running' ? 'running' : state.runState === 'error' ? 'error' : '');
     const tabs = [['console', 'Консоль' + (state.logs.length ? ' · ' + state.logs.length : '')]];
     if (state.widget) tabs.push(['widget', 'Виджет']);
-    if (state.preview) tabs.push(['preview', 'Предпросмотр']);
+    if (state.preview) tabs.push(['preview', 'предпросмотр']);
     if (!tabs.some(tab => tab[0] === state.outputTab)) state.outputTab = 'console';
     const tabBar = document.getElementById('output-tabs');
     tabBar.innerHTML = tabs.map(([id, label]) => '<button class="' + (id === state.outputTab ? 'active' : '') + '" data-output-tab="' + id + '">' + label + '</button>').join('');
@@ -483,7 +483,7 @@
     content.replaceChildren();
     if (state.outputTab === 'widget') return renderWidget(content);
     if (state.outputTab === 'preview') return renderPreview(content);
-    if (!state.logs.length) { const empty = document.createElement('p'); empty.className = 'console-empty'; empty.textContent = state.runState === 'running' ? 'Сценарий正在Запустить…' : state.runState === 'done' ? 'Запустить完成。使用 console.log() 输出信息。' : 'ЗапуститьСценарий后，在这里查看输出。\nconsole.log("Hello, Android!");'; content.appendChild(empty); }
+    if (!state.logs.length) { const empty = document.createElement('p'); empty.className = 'console-empty'; empty.textContent = state.runState === 'running' ? 'Сценарий выполняется…' : state.runState === 'done' ? 'Выполнение завершено. Используйте console.log() для вывода сообщений.' : 'После запуска сценария здесь появится результат.\nconsole.log("Привет, Android!");'; content.appendChild(empty); }
     state.logs.forEach(log => {
       const row = document.createElement('div'); row.className = 'log-row log-' + (['error', 'warn', 'info'].includes(log.level) ? log.level : 'info');
       const time = document.createElement('span'); time.className = 'log-time'; time.textContent = log.time.toLocaleTimeString('ru-RU', { hour12: false });
@@ -497,7 +497,7 @@
     let element;
     if (node.type === 'text' || node.type === 'date') { element = document.createElement('div'); element.className = 'widget-text'; element.textContent = node.type === 'date' ? widgetDateText(node) : String(node.text || ''); }
     else if (node.type === 'spacer') { element = document.createElement('div'); element.className = 'widget-spacer'; if (Number.isFinite(node.length)) element.style.height = Math.min(300, Math.max(0, node.length)) + 'px'; else element.style.flex = '1'; }
-    else if (node.type === 'image') { element = document.createElement('img'); element.className = 'widget-image'; const src = node.src || node.data || node.image; if (validImageURL(src)) element.src = src; element.alt = node.description || 'Виджет图片'; element.style.objectFit = node.contentMode === 'fill' ? 'cover' : 'contain'; if (node.tintColor || node.imageTintColor) { const tint = node.tintColor || node.imageTintColor; if (/^#[a-f0-9]{3,8}$/i.test(tint) && validImageURL(src)) { const tinted = document.createElement('span'); tinted.className = 'widget-image widget-tinted-image'; tinted.style.backgroundColor = tint; tinted.style.webkitMaskImage = 'url(' + JSON.stringify(src) + ')'; tinted.style.maskImage = 'url(' + JSON.stringify(src) + ')'; element.style.opacity = '0'; tinted.appendChild(element); element = tinted; } } }
+    else if (node.type === 'image') { element = document.createElement('img'); element.className = 'widget-image'; const src = node.src || node.data || node.image; if (validImageURL(src)) element.src = src; element.alt = node.description || 'Изображение виджета'; element.style.objectFit = node.contentMode === 'fill' ? 'cover' : 'contain'; if (node.tintColor || node.imageTintColor) { const tint = node.tintColor || node.imageTintColor; if (/^#[a-f0-9]{3,8}$/i.test(tint) && validImageURL(src)) { const tinted = document.createElement('span'); tinted.className = 'widget-image widget-tinted-image'; tinted.style.backgroundColor = tint; tinted.style.webkitMaskImage = 'url(' + JSON.stringify(src) + ')'; tinted.style.maskImage = 'url(' + JSON.stringify(src) + ')'; element.style.opacity = '0'; tinted.appendChild(element); element = tinted; } } }
     else { element = document.createElement('div'); element.className = 'widget-stack'; if (node.layout === 'horizontal') { element.style.flexDirection = 'row'; element.style.alignItems = 'center'; } (Array.isArray(node.children) ? node.children.slice(0, 150) : []).forEach(child => element.appendChild(treeElement(child, depth + 1))); }
     const cssColor = value => typeof value === 'string' && /^(#[a-f0-9]{3,8}|rgba?\([\d.,\s]+\)|[a-z]+)$/i.test(value);
     if (cssColor(node.color)) element.style.color = node.color;
@@ -540,11 +540,11 @@
   function renderWidget(content) {
     const wrap = document.createElement('div'); wrap.className = 'widget-preview-wrap';
     const preview = treeElement(state.widget, 0); preview.classList.add('widget-preview'); preview.dataset.family = state.widgetFamily || 'medium'; wrap.appendChild(preview);
-    const note = document.createElement('p'); note.className = 'widget-footnote'; note.textContent = '添加后可配置组件Сценарий、参数与Обновить频率。'; wrap.appendChild(note);
+    const note = document.createElement('p'); note.className = 'widget-footnote'; note.textContent = 'После добавления можно настроить сценарий виджета, параметры и частоту обновления.'; wrap.appendChild(note);
     const button = document.createElement('button'); button.className = 'widget-pin'; button.innerHTML = icon('widget') + 'Добавить на главный экран'; button.onclick = async () => {
-      if (!native()) return notify('请在 Android приложение中添加桌面Виджет');
+      if (!native()) return notify('Добавьте виджет через приложение Android');
       button.disabled = true;
-      try { await hostCall('widget.pin', { scriptId: state.runId, tree: state.widget, family: state.widgetFamily || 'medium' }); notify('已请求添加Виджет，请在系统提示中确认'); } catch (error) { notify('Не удалось добавить: ' + error.message); }
+      try { await hostCall('widget.pin', { scriptId: state.runId, tree: state.widget, family: state.widgetFamily || 'medium' }); notify('Запрошено добавление виджета. Подтвердите действие в системном окне.'); } catch (error) { notify('Не удалось добавить: ' + error.message); }
       button.disabled = false;
     };
     wrap.appendChild(button); content.appendChild(wrap);
@@ -553,19 +553,19 @@
     const preview = state.preview;
     if (!preview) return;
     const value = preview.value;
-    if (preview.format === 'html') { const iframe = document.createElement('iframe'); iframe.className = 'preview-frame'; iframe.setAttribute('sandbox', ''); iframe.setAttribute('title', 'HTML Предпросмотр'); iframe.srcdoc = String(value); content.appendChild(iframe); }
-    else if (preview.format === 'image' && typeof value === 'string' && /^(data:image\/(?:png|jpeg|gif|webp);base64,|https?:\/\/)/i.test(value)) { const img = document.createElement('img'); img.className = 'preview-image'; img.src = value; img.alt = 'Сценарий图片Предпросмотр'; content.appendChild(img); }
+    if (preview.format === 'html') { const iframe = document.createElement('iframe'); iframe.className = 'preview-frame'; iframe.setAttribute('sandbox', ''); iframe.setAttribute('title', 'Предпросмотр HTML'); iframe.srcdoc = String(value); content.appendChild(iframe); }
+    else if (preview.format === 'image' && typeof value === 'string' && /^(data:image\/(?:png|jpeg|gif|webp);base64,|https?:\/\/)/i.test(value)) { const img = document.createElement('img'); img.className = 'preview-image'; img.src = value; img.alt = 'Предпросмотр изображения сценария'; content.appendChild(img); }
     else { const pre = document.createElement('pre'); pre.className = 'preview-text'; pre.textContent = typeof value === 'string' ? value : JSON.stringify(value, null, 2); content.appendChild(pre); }
   }
   function showFullscreenPreview() {
-    showModal('Предпросмотр', '<div id="fullscreen-preview-content" class="fullscreen-preview-content"></div>');
+    showModal('предпросмотр', '<div id="fullscreen-preview-content" class="fullscreen-preview-content"></div>');
     modalRoot.querySelector('.modal')?.classList.add('fullscreen-modal');
     const content = document.getElementById('fullscreen-preview-content'); if (content) renderPreview(content);
   }
   let modalPreviousFocus = null;
   function showModal(title, body, footer) {
     modalPreviousFocus = document.activeElement;
-    modalRoot.innerHTML = '<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-heading"><h2 id="modal-title">' + escape(title) + '</h2><button class="modal-close" id="modal-close" aria-label="关闭">' + icon('close') + '</button></div>' + body + (footer ? '<div class="modal-footer">' + footer + '</div>' : '') + '</section></div>';
+    modalRoot.innerHTML = '<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-heading"><h2 id="modal-title">' + escape(title) + '</h2><button class="modal-close" id="modal-close" aria-label="Закрыть">' + icon('close') + '</button></div>' + body + (footer ? '<div class="modal-footer">' + footer + '</div>' : '') + '</section></div>';
     document.getElementById('modal-close').onclick = closeModal;
     modalRoot.querySelector('.modal-backdrop').onclick = event => { if (event.target === event.currentTarget) closeModal(); };
     const input = modalRoot.querySelector('input');
@@ -591,14 +591,14 @@
     const existing = id ? getScript(id) : null;
     let selectedColor = existing ? existing.color : colors[0];
     let selectedIcon = existing ? existing.icon : 'code';
-    showModal(existing ? 'СценарийНастройки' : '新建Сценарий', '<label class="modal-label" for="script-name">Сценарий名称</label><input class="modal-input" id="script-name" maxlength="100" placeholder="Придумайте название для своей идеи" value="' + escape(existing ? existing.name : '') + '"><span class="modal-label">Цвет</span><div class="color-grid">' + colors.map(color => '<button class="color-swatch' + (selectedColor === color ? ' selected' : '') + '" data-color="' + color + '" style="background:' + color + ';--swatch:' + color + '" aria-label="Цвет ' + color + '"></button>').join('') + '</div><span class="modal-label">Значок</span><div class="icon-grid">' + scriptIcons.map(symbol => '<button class="icon-choice' + (selectedIcon === symbol ? ' selected' : '') + '" data-icon="' + symbol + '" aria-label="Значок ' + symbol + '">' + icon(symbol) + '</button>').join('') + '</div>', '<button id="properties-cancel" class="secondary-button">Отмена</button><button id="properties-save" class="primary-button">' + (existing ? 'Сохранить' : '创建Сценарий') + '</button>');
+    showModal(existing ? 'Настройки сценария' : 'Создать сценарий', '<label class="modal-label" for="script-name">Название сценария</label><input class="modal-input" id="script-name" maxlength="100" placeholder="Придумайте название для своей идеи" value="' + escape(existing ? existing.name : '') + '"><span class="modal-label">Цвет</span><div class="color-grid">' + colors.map(color => '<button class="color-swatch' + (selectedColor === color ? ' selected' : '') + '" data-color="' + color + '" style="background:' + color + ';--swatch:' + color + '" aria-label="Цвет ' + color + '"></button>').join('') + '</div><span class="modal-label">Значок</span><div class="icon-grid">' + scriptIcons.map(symbol => '<button class="icon-choice' + (selectedIcon === symbol ? ' selected' : '') + '" data-icon="' + symbol + '" aria-label="Значок ' + symbol + '">' + icon(symbol) + '</button>').join('') + '</div>', '<button id="properties-cancel" class="secondary-button">取消</button><button id="properties-save" class="primary-button">' + (existing ? 'Сохранить' : 'Создатьсценарий') + '</button>');
     modalRoot.querySelectorAll('[data-color]').forEach(button => button.onclick = () => { selectedColor = button.dataset.color; modalRoot.querySelectorAll('[data-color]').forEach(el => el.classList.toggle('selected', el === button)); });
     modalRoot.querySelectorAll('[data-icon]').forEach(button => button.onclick = () => { selectedIcon = button.dataset.icon; modalRoot.querySelectorAll('[data-icon]').forEach(el => el.classList.toggle('selected', el === button)); });
     document.getElementById('properties-cancel').onclick = closeModal;
     const commit = () => {
       const name = document.getElementById('script-name').value.trim();
-      if (!name) { document.getElementById('script-name').focus(); return notify('请输入Сценарий名称'); }
-      const script = existing ? Object.assign({}, existing, { name, color: selectedColor, icon: selectedIcon, updatedAt: Date.now() }) : { id: uniqueId(), name, color: selectedColor, icon: selectedIcon, updatedAt: Date.now(), code: '// ' + name.replace(/[\r\n]/g, ' ') + '\n// 写下你的第一个Сценарий，然后点击Запустить。\n\nconsole.log("你好，Android！");\n' };
+      if (!name) { document.getElementById('script-name').focus(); return notify('Введите название сценария'); }
+      const script = existing ? Object.assign({}, existing, { name, color: selectedColor, icon: selectedIcon, updatedAt: Date.now() }) : { id: uniqueId(), name, color: selectedColor, icon: selectedIcon, updatedAt: Date.now(), code: '// ' + name.replace(/[\r\n]/g, ' ') + '\n// Напишите свой первый сценарий и нажмите «Запустить».\n\nconsole.log("你好，Android！");\n' };
       if (saveScript(script)) { closeModal(); if (!existing) openScript(script.id); else if (state.currentId) { document.getElementById('editor-name').textContent = script.name; } else renderScripts(); }
     };
     document.getElementById('properties-save').onclick = commit;
@@ -608,11 +608,11 @@
     flushSave();
     const script = getScript(id);
     if (!script) return;
-    showModal(script.name, '<div class="action-list"><button id="action-edit">' + icon('edit') + '名称、Цвет与Значок</button><button id="action-copy">' + icon('copy') + '复制Сценарий</button><button id="action-export">' + icon('upload') + 'Экспортировать файл .js</button><button id="action-delete" class="danger">' + icon('trash') + 'УдалитьСценарий</button></div>');
+    showModal(script.name, '<div class="action-list"><button id="action-edit">' + icon('edit') + 'Название, цвет и значок</button><button id="action-copy">' + icon('copy') + 'Дублировать сценарий</button><button id="action-export">' + icon('upload') + 'Экспортировать файл .js</button><button id="action-delete" class="danger">' + icon('trash') + 'Удалитьсценарий</button></div>');
     document.getElementById('action-edit').onclick = () => scriptProperties(id);
     document.getElementById('action-copy').onclick = () => {
-      const copy = Object.assign({}, script, { id: uniqueId(), name: uniqueName(script.name + ' — копия'), updatedAt: Date.now() });
-      if (saveScript(copy)) { closeModal(); notify('已复制Сценарий'); openScript(copy.id); }
+      const copy = Object.assign({}, script, { id: uniqueId(), name: uniqueName(script.name + ' копии'), updatedAt: Date.now() });
+      if (saveScript(copy)) { closeModal(); notify('ужеДублировать сценарий'); openScript(copy.id); }
     };
     document.getElementById('action-export').onclick = () => { closeModal(); exportScript(id); };
     document.getElementById('action-delete').onclick = () => confirmDelete(id);
@@ -620,7 +620,7 @@
   function confirmDelete(id) {
     const script = getScript(id);
     if (!script) return;
-    showModal('УдалитьСценарий？', '<p class="modal-copy">«' + escape(script.name) + '» будет удалён с этого устройства. Перед удалением можно экспортировать файл для резервной копии.</p>', '<button id="delete-cancel" class="secondary-button">Оставить</button><button id="delete-confirm" class="danger-button">Удалить</button>');
+    showModal('Удалить сценарий?', '<p class="modal-copy">「' + escape(script.name) + '」будет удалён с этого устройства. Перед удалением можно экспортировать файл для резервной копии.</p>', '<button id="delete-cancel" class="secondary-button">Оставить</button><button id="delete-confirm" class="danger-button">Удалить</button>');
     document.getElementById('delete-cancel').onclick = closeModal;
     document.getElementById('delete-confirm').onclick = () => {
       try {
@@ -629,18 +629,18 @@
         state.scripts = state.scripts.filter(item => item.id !== id);
         closeModal();
         if (state.currentId === id) navigate('scripts'); else render();
-        notify('Сценарий已Удалить');
-      } catch (error) { notify('Удалить失败：' + error.message); }
+        notify('Сценарий удалён');
+      } catch (error) { notify('Не удалось удалить: ' + error.message); }
     };
   }
   async function importScript() {
     try {
       const imported = await hostCall('repo.import', {});
       if (!imported) return;
-      const script = cleanScript(Object.assign({}, imported, { id: uniqueId(), name: uniqueName(imported.name || 'Импортировать的Сценарий'), updatedAt: Date.now() }));
-      if (saveScript(script)) { notify('Импортировать成功，点击Запустить可执行Сценарий'); openScript(script.id); }
+      const script = cleanScript(Object.assign({}, imported, { id: uniqueId(), name: uniqueName(imported.name || 'Импортированный сценарий'), updatedAt: Date.now() }));
+      if (saveScript(script)) { notify('Импорт завершён. Нажмите «Запустить», чтобы выполнить сценарий.'); openScript(script.id); }
     } catch (error) {
-      if (native()) return notify('Импортировать失败：' + error.message);
+      if (native()) return notify('Ошибка импорта: ' + error.message);
       browserImport();
     }
   }
@@ -648,19 +648,19 @@
     const input = document.createElement('input'); input.type = 'file'; input.accept = '.js,.mjs,.txt,text/javascript,application/javascript,text/plain';
     input.onchange = async () => {
       const file = input.files[0]; if (!file) return;
-      if (file.size > 2 * 1024 * 1024) return notify('请选择小于 2 MB 的Сценарий文件');
+      if (file.size > 2 * 1024 * 1024) return notify('Выберите файл сценария размером менее 2 МБ');
       try {
         const code = await file.text();
         const script = cleanScript({ id: uniqueId(), name: uniqueName(file.name.replace(/\.(?:m?js|txt)$/i, '')), code, color: colors[0], icon: 'code', updatedAt: Date.now() });
-        if (saveScript(script)) { notify('Импортировать成功'); openScript(script.id); }
-      } catch (error) { notify('Импортировать失败：' + error.message); }
+        if (saveScript(script)) { notify('Импорт выполнен'); openScript(script.id); }
+      } catch (error) { notify('Ошибка импорта: ' + error.message); }
     };
     input.click();
   }
   async function exportScript(id) {
     flushSave();
     const script = getScript(id); if (!script) return;
-    try { const result = await hostCall('repo.export', { id }); if (result !== false) notify('Сценарий已导出'); }
+    try { const result = await hostCall('repo.export', { id }); if (result !== false) notify('Сценарий экспортирован'); }
     catch (error) {
       if (native()) return notify('Ошибка экспорта: ' + error.message);
       const url = URL.createObjectURL(new Blob([script.code], { type: 'application/javascript;charset=utf-8' }));
@@ -688,7 +688,7 @@
       if (!['auto', 'light', 'dark'].includes(state.settings.theme)) state.settings.theme = 'auto';
       state.settings.fontSize = Math.min(24, Math.max(10, Number(state.settings.fontSize) || 13));
       state.device = bootstrap.device || {};
-      const results = await Promise.allSettled([fetch('examples.json').then(res => { if (!res.ok) throw new Error('Примеры加载失败'); return res.json(); }), fetch('docs.json').then(res => { if (!res.ok) throw new Error('Документация加载失败'); return res.json(); })]);
+      const results = await Promise.allSettled([fetch('examples.json').then(res => { if (!res.ok) throw new Error('Не удалось загрузить примеры'); return res.json(); }), fetch('docs.json').then(res => { if (!res.ok) throw new Error('Не удалось загрузить документацию'); return res.json(); })]);
       if (results[0].status === 'fulfilled' && Array.isArray(results[0].value)) state.examples = results[0].value;
       if (results[1].status === 'fulfilled' && Array.isArray(results[1].value)) state.docs = results[1].value;
       applySettings(); navRender(); render();
