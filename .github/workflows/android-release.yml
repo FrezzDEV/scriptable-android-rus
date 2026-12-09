@@ -98,7 +98,9 @@ jobs:
           mkdir -p dist
           APK="dist/Scriptable-Android-$VERSION-release.apk"
           cp app/build/outputs/apk/release/app-release.apk "$APK"
-          apksigner verify --verbose --print-certs "$APK"
+          APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          test -x "$APKSIGNER"
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
           python3 tools/verify-apk.py
           sha256sum "$APK" > dist/SHA256.txt
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
