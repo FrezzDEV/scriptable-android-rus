@@ -6,7 +6,7 @@
     "category": "Быстрый старт",
     "color": "#6370ee",
     "icon": "spark",
-    "code": "// Начнём с простого приветствия\nconst alert = new Alert();\nalert.title = \"Привет, Android 👋\";\nalert.message = \"Введите своё имя, чтобы начать работу со сценариями.\";\nalert.addTextField(\"Ваше имя\", \"друг\");\nalert.addAction(\"Поздороваться\");\nalert.addCancelAction(\"Не сейчас\");\n\nconst choice = await alert.presentAlert();\nif (choice === 0) {\n  const name = alert.textFieldValue(0) || \"друг\";\n  console.log(\"Привет, \" + name + \"！\");\n  console.log(\"Ваш первый сценарий JavaScript успешно выполнен.\");\n} else {\n  console.log(\"Возвращайтесь в любое время.\");\n}\n"
+    "code": "// Начнём с простого приветствия\nconst alert = new Alert();\nalert.title = \"Привет, Android 👋\";\nalert.message = \"Введите своё имя, чтобы начать работу со сценариями.\";\nalert.addTextField(\"Ваше имя\", \"друг\");\nalert.addAction(\"Поздороваться\");\nalert.addCancelAction(\"Не сейчас\");\n\nconst choice = await alert.presentAlert();\nif (choice === 0) {\n  const name = alert.textFieldValue(0) || \"друг\";\n  console.log(\"Привет, \" + name + \"!\");\n  console.log(\"Ваш первый сценарий JavaScript успешно выполнен.\");\n} else {\n  console.log(\"Возвращайтесь в любое время.\");\n}\n"
   },
   {
     "id": "example-device",
@@ -60,7 +60,7 @@
     "category": "Повторное использование кода",
     "color": "#668bc6",
     "icon": "layers",
-    "code": "// Модуль хранится в каталоге documents приложения\nconst fm = FileManager.local();\nconst modulePath = fm.joinPath(fm.documentsDirectory(), \"greeting-tools.js\");\nfm.writeString(modulePath, 'module.exports = { greet: name => \"Привет, \" + name + \"！\" };');\n\nconst tools = importModule(\"greeting-tools\");\nconsole.log(tools.greet(\"Android\"));\nconsole.log(\"Также можно импортировать module.exports из одноимённого сценария в библиотеке.\");\n"
+    "code": "// Модуль хранится в каталоге documents приложения\nconst fm = FileManager.local();\nconst modulePath = fm.joinPath(fm.documentsDirectory(), \"greeting-tools.js\");\nfm.writeString(modulePath, 'module.exports = { greet: name => \"Привет, \" + name + \"!\" };');\n\nconst tools = importModule(\"greeting-tools\");\nconsole.log(tools.greet(\"Android\"));\nconsole.log(\"Также можно импортировать module.exports из одноимённого сценария в библиотеке.\");\n"
   },
   {
     "id": "example-notification",
