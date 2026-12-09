@@ -242,7 +242,7 @@ if (!isMainThread && workerData?.demoHarness) {
       case 'example-counts-read': assert.deepEqual(output, [['Количество календарей', 1], ['Количество событий на сегодня', 1], ['Количество контактов', 1]]); break;
       case 'example-widget-parameter': assert.equal(widgets[0].tree.children[0].text, 'Параметр тестового виджета'); break;
       case 'example-self-read':
-        assert.deepEqual(output, [['Путь к файлу', '/documents/' + example.name + '.js'], ['行数', example.code.split('\n').length], ['字符数', example.code.length]]); break;
+        assert.deepEqual(output, [['Путь к файлу', '/documents/' + example.name + '.js'], ['Количество строк', example.code.split('\n').length], ['Количество символов', example.code.length]]); break;
       case 'example-shortcut-uri':
         assert.equal(output[1][0], 'scriptable-android://run?id=' + example.id + '&scriptName=' + encodeURIComponent(example.name)); break;
       default: assert.fail('Missing behavioral assertion for ' + example.id);
