@@ -44,8 +44,8 @@ test('image composition, decoded size, PNG/JPEG transcode and transparent JPEG m
   const composite = run(`var out=new DrawContext();out.opaque=false;out.size=new Size(30,30);out.drawImageAtPoint(im,new Point(2,2));out.drawImageInRect(jpg,new Rect(12,12,16,16));out.getImage();`); const p = await pixels(composite); assert.ok(p.at(5, 5)[0] > 200); assert.ok(p.at(19, 19)[0] > 200); assert.equal(p.at(0, 0)[3], 0); assert.deepEqual((await pixels(original)).at(0, 0), [0, 0, 0, 0]);
   assert.throws(() => run(`Image.fromData(Data.fromString('invalid'))`), /2048|image|Image/); assert.throws(() => run(`Data.fromJPEG(im,2)`), /quality/);
 });
-test('CJK text, multiline wrapping and alignment produce visible clipped glyphs', async () => {
-  const run = environment({ locale: 'zh-CN' }); const image = run(`var d=new DrawContext();d.opaque=false;d.size=new Size(120,80);d.setFont(Font.boldSystemFont(20));d.setTextColor(Color.white());d.setTextAlignedCenter();d.drawTextInRect('安卓脚本\\nHello',new Rect(20,0,80,70));d.getImage();`);
+test('Russian text, multiline wrapping and alignment produce visible clipped glyphs', async () => {
+  const run = environment({ locale: 'ru-RU' }); const image = run(`var d=new DrawContext();d.opaque=false;d.size=new Size(120,80);d.setFont(Font.boldSystemFont(20));d.setTextColor(Color.white());d.setTextAlignedCenter();d.drawTextInRect('Русский текст\\nHello',new Rect(20,0,80,70));d.getImage();`);
   const p = await pixels(image); let lit = 0; for (let i = 3; i < p.all.length; i += 4) if (p.all[i]) lit++; assert.ok(lit > 200); for (let y = 0; y < 80; y++) { assert.equal(p.at(0, y)[3], 0); assert.equal(p.at(119, y)[3], 0); }
 });
 test('original semantic symbols have real images, distinct icons and font/weight sizing', async () => {
