@@ -113,7 +113,7 @@
     const diff = Math.max(0, Date.now() - timestamp);
     if (diff < 60 * 1000) return 'Только что';
     if (diff < 3600 * 1000) return Math.floor(diff / 60000) + ' мин. назад';
-    if (diff < 86400 * 1000) return Math.floor(diff / 3600000) + ' небольшой时前';
+    if (diff < 86400 * 1000) return Math.floor(diff / 3600000) + ' ч. назад';
     if (diff < 7 * 86400 * 1000) return Math.floor(diff / 86400000) + ' дн. назад';
     return new Date(timestamp).toLocaleDateString('ru-RU', { month: 'short', day: 'numeric' });
   }
@@ -300,7 +300,7 @@
       }
       if (variables[owner]) { type = variables[owner]; instance = true; }
       const doc = state.docs.find(item => item.name === type);
-      candidates = (doc?.members || []).filter(member => !member.startsWith('-new ') && (instance ? !member.startsWith('+') : !member.startsWith('-'))).map(member => ({ name: member.replace(/^[+-]/, ''), detail: member.startsWith('+') || member.startsWith('-') ? '方法 · ' + type : 'Свойство · ' + type }));
+      candidates = (doc?.members || []).filter(member => !member.startsWith('-new ') && (instance ? !member.startsWith('+') : !member.startsWith('-'))).map(member => ({ name: member.replace(/^[+-]/, ''), detail: member.startsWith('+') || member.startsWith('-') ? 'Метод · ' + type : 'Свойство · ' + type }));
     } else if (prefix.length >= 2) candidates = [...new Set([...state.docs.map(doc => doc.name), ...syntaxAPIs])].map(name => ({ name, detail: state.docs.find(doc => doc.name === name)?.description || 'Глобальный объект JavaScript' }));
     const matches = candidates.filter(item => item.name.toLowerCase().startsWith(prefix.toLowerCase()) && item.name !== prefix).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 4);
     hideCompletion(); if (!matches.length) return;
