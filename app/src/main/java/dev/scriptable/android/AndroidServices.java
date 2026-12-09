@@ -195,10 +195,10 @@ public final class AndroidServices {
             case "location.backgroundAccess": {
                 if (!granted(Manifest.permission.ACCESS_COARSE_LOCATION) && !granted(Manifest.permission.ACCESS_FINE_LOCATION) && !permission(r, Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION)) return;
                 if (Build.VERSION.SDK_INT < 29 || granted(Manifest.permission.ACCESS_BACKGROUND_LOCATION)) { finish(r.id, new JSONObject().put("opened", false).put("granted", true)); break; }
-                AlertDialog dialog = new AlertDialog.Builder(activity).setTitle("桌面组件后台定位")
-                        .setMessage("在接下来的安卓权限设置中选择定位权限，再选择“始终允许”，桌面天气组件才能获取新的位置。未开启时只能使用应用最近一小时内取得的真实位置，并标记为缓存。")
-                        .setNegativeButton("取消", (value, which) -> fail(r.id, new Exception("User cancelled background location settings")))
-                        .setPositiveButton("打开设置", (value, which) -> {
+                AlertDialog dialog = new AlertDialog.Builder(activity).setTitle("Фоновая геолокация для виджетов")
+                        .setMessage("В следующих настройках разрешений Android выберите доступ к местоположению, а затем вариант «Разрешить всегда». Это позволит погодным виджетам получать новые координаты. Если разрешение не включено, будет использоваться только фактическое местоположение, полученное приложением за последний час; оно будет помечено как кэшированное.")
+                        .setNegativeButton("Отмена", (value, which) -> fail(r.id, new Exception("Пользователь отменил переход к настройкам фоновой геолокации")))
+                        .setPositiveButton("Открыть настройки", (value, which) -> {
                             try { activity.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + context.getPackageName()))); finish(r.id, new JSONObject().put("opened", true).put("granted", false)); }
                             catch (Exception error) { fail(r.id, error); }
                         }).create(); show(r, dialog); break;
@@ -260,7 +260,7 @@ public final class AndroidServices {
             }
             case "dictation.start": {
                 Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                        .putExtra(RecognizerIntent.EXTRA_LANGUAGE, r.payload.optString("locale", Locale.getDefault().toLanguageTag())).putExtra(RecognizerIntent.EXTRA_PROMPT, "听写 / Dictation");
+                        .putExtra(RecognizerIntent.EXTRA_LANGUAGE, r.payload.optString("locale", Locale.getDefault().toLanguageTag())).putExtra(RecognizerIntent.EXTRA_PROMPT, "Диктовка");
                 launch(r, intent); break;
             }
             case "date.pick": datePicker(r); break;
@@ -684,10 +684,10 @@ public final class AndroidServices {
     }
     private static long allDayUTC(long millis, String zone) { Calendar source = Calendar.getInstance(TimeZone.getTimeZone(zone)); source.setTimeInMillis(millis); Calendar utc = Calendar.getInstance(TimeZone.getTimeZone("UTC")); utc.clear(); utc.set(source.get(Calendar.YEAR), source.get(Calendar.MONTH), source.get(Calendar.DAY_OF_MONTH)); return utc.getTimeInMillis(); }
     private void calendarPicker(PendingAction r) throws Exception {
-        JSONArray values = r.payload.getJSONArray("values"); String[] names = new String[values.length()]; for (int i = 0; i < values.length(); i++) names[i] = values.getJSONObject(i).getString("title") + (values.getJSONObject(i).optString("kind").equals("reminders") ? " · 提醒事项" : " · 日历");
+        JSONArray values = r.payload.getJSONArray("values"); String[] names = new String[values.length()]; for (int i = 0; i < values.length(); i++) names[i] = values.getJSONObject(i).getString("title") + (values.getJSONObject(i).optString("kind").equals("reminders") ? " · Напоминания" : " · Календарь");
         if (values.length() == 0) { finish(r.id, new JSONArray()); return; }
-        AlertDialog.Builder builder = new AlertDialog.Builder(activity).setTitle("选择日历 / Calendars").setNegativeButton("取消", (dialog, which) -> fail(r.id, new Exception("User cancelled calendar picker")));
-        if (r.payload.optBoolean("allowMultiple")) { boolean[] checked = new boolean[names.length]; builder.setMultiChoiceItems(names, checked, (dialog, which, on) -> checked[which] = on).setPositiveButton("完成", (dialog, which) -> { JSONArray result = new JSONArray(); for (int i = 0; i < checked.length; i++) if (checked[i]) result.put(values.opt(i)); finish(r.id, result); }); }
+        AlertDialog.Builder builder = new AlertDialog.Builder(activity).setTitle("Выбор календаря").setNegativeButton("Отмена", (dialog, which) -> fail(r.id, new Exception("Пользователь отменил выбор календаря")));
+        if (r.payload.optBoolean("allowMultiple")) { boolean[] checked = new boolean[names.length]; builder.setMultiChoiceItems(names, checked, (dialog, which, on) -> checked[which] = on).setPositiveButton("Готово", (dialog, which) -> { JSONArray result = new JSONArray(); for (int i = 0; i < checked.length; i++) if (checked[i]) result.put(values.opt(i)); finish(r.id, result); }); }
         else builder.setItems(names, (dialog, which) -> finish(r.id, new JSONArray().put(values.opt(which))));
         show(r, builder.create());
     }
@@ -695,26 +695,26 @@ public final class AndroidServices {
     private void eventEditor(PendingAction r) throws Exception {
         JSONObject value = new JSONObject(r.payload.toString());
         LinearLayout panel = new LinearLayout(activity); panel.setOrientation(LinearLayout.VERTICAL); int padding = (int) (20 * activity.getResources().getDisplayMetrics().density); panel.setPadding(padding, padding / 2, padding, padding / 2);
-        EditText title = new EditText(activity); title.setHint("标题 / Title"); title.setText(value.optString("title")); panel.addView(title);
-        EditText location = new EditText(activity); location.setHint("地点 / Location"); location.setText(value.optString("location")); panel.addView(location);
-        EditText notes = new EditText(activity); notes.setHint("备注 / Notes"); notes.setText(value.optString("notes")); panel.addView(notes);
-        android.widget.CheckBox allDay = new android.widget.CheckBox(activity); allDay.setText("全天 / All day"); allDay.setChecked(value.optBoolean("isAllDay")); panel.addView(allDay);
+        EditText title = new EditText(activity); title.setHint("Название"); title.setText(value.optString("title")); panel.addView(title);
+        EditText location = new EditText(activity); location.setHint("Место"); location.setText(value.optString("location")); panel.addView(location);
+        EditText notes = new EditText(activity); notes.setHint("Примечания"); notes.setText(value.optString("notes")); panel.addView(notes);
+        android.widget.CheckBox allDay = new android.widget.CheckBox(activity); allDay.setText("Весь день"); allDay.setChecked(value.optBoolean("isAllDay")); panel.addView(allDay);
         for (String key : new String[]{"startDate", "endDate"}) {
-            android.widget.Button button = new android.widget.Button(activity); button.setText((key.equals("startDate") ? "开始 " : "结束 ") + java.text.DateFormat.getDateTimeInstance().format(new java.util.Date(value.optLong(key, System.currentTimeMillis()))));
+            android.widget.Button button = new android.widget.Button(activity); button.setText((key.equals("startDate") ? "Начало " : "Окончание ") + java.text.DateFormat.getDateTimeInstance().format(new java.util.Date(value.optLong(key, System.currentTimeMillis()))));
             button.setOnClickListener(view -> {
                 Calendar initial = Calendar.getInstance(); initial.setTimeInMillis(value.optLong(key, System.currentTimeMillis()));
                 new DatePickerDialog(activity, (picker, year, month, day) -> {
                     initial.set(year, month, day);
-                    new TimePickerDialog(activity, (time, hour, minute) -> { initial.set(Calendar.HOUR_OF_DAY, hour); initial.set(Calendar.MINUTE, minute); initial.set(Calendar.SECOND, 0); try { value.put(key, initial.getTimeInMillis()); button.setText((key.equals("startDate") ? "开始 " : "结束 ") + java.text.DateFormat.getDateTimeInstance().format(initial.getTime())); } catch (Exception error) { fail(r.id, error); } }, initial.get(Calendar.HOUR_OF_DAY), initial.get(Calendar.MINUTE), true).show();
+                    new TimePickerDialog(activity, (time, hour, minute) -> { initial.set(Calendar.HOUR_OF_DAY, hour); initial.set(Calendar.MINUTE, minute); initial.set(Calendar.SECOND, 0); try { value.put(key, initial.getTimeInMillis()); button.setText((key.equals("startDate") ? "Начало " : "Окончание ") + java.text.DateFormat.getDateTimeInstance().format(initial.getTime())); } catch (Exception error) { fail(r.id, error); } }, initial.get(Calendar.HOUR_OF_DAY), initial.get(Calendar.MINUTE), true).show();
                 }, initial.get(Calendar.YEAR), initial.get(Calendar.MONTH), initial.get(Calendar.DAY_OF_MONTH)).show();
             }); panel.addView(button);
         }
-        AlertDialog dialog = new AlertDialog.Builder(activity).setTitle(value.optString("identifier").isEmpty() ? "新建事件 / New event" : "编辑事件 / Edit event").setView(panel).setNegativeButton("取消", (d, which) -> fail(r.id, new Exception("User cancelled event editor"))).setPositiveButton("保存", null).create();
+        AlertDialog dialog = new AlertDialog.Builder(activity).setTitle(value.optString("identifier").isEmpty() ? "Новое событие" : "Изменить событие").setView(panel).setNegativeButton("Отмена", (d, which) -> fail(r.id, new Exception("Пользователь отменил редактирование события"))).setPositiveButton("保存", null).create();
         show(r, dialog);
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
             try {
                 value.put("title", title.getText().toString()).put("location", location.getText().toString()).put("notes", notes.getText().toString()).put("isAllDay", allDay.isChecked());
-                if (value.getLong("endDate") < value.getLong("startDate")) { notes.setError("结束时间不能早于开始时间"); return; }
+                if (value.getLong("endDate") < value.getLong("startDate")) { notes.setError("Время окончания не может быть раньше времени начала"); return; }
                 dialog.dismiss(); dispatch(new PendingAction(r.id, "event.save", value));
             } catch (Exception error) { fail(r.id, error); }
         });
@@ -723,7 +723,7 @@ public final class AndroidServices {
     private JSONObject reminderStore() throws Exception {
         String text = context.getSharedPreferences("android-reminders", Context.MODE_PRIVATE).getString("json", "");
         if (!text.isEmpty()) return new JSONObject(text);
-        JSONObject list = new JSONObject().put("identifier", "reminders-default").put("title", "提醒事项 / Reminders").put("color", "#477EF7").put("kind", "reminders").put("allowsContentModifications", true).put("isSubscribed", false);
+        JSONObject list = new JSONObject().put("identifier", "reminders-default").put("title", "Напоминания").put("color", "#477EF7").put("kind", "reminders").put("allowsContentModifications", true).put("isSubscribed", false);
         return new JSONObject().put("lists", new JSONArray().put(list)).put("items", new JSONArray());
     }
     private void saveReminderStore(JSONObject value) throws Exception {
@@ -869,10 +869,10 @@ public final class AndroidServices {
             if (cursor == null) throw new Exception("The Android Contacts provider is unavailable");
             while (cursor.moveToNext()) {
                 String account = string(cursor, ContactsContract.RawContacts.ACCOUNT_NAME), type = string(cursor, ContactsContract.RawContacts.ACCOUNT_TYPE), id = containerId(account, type);
-                if (!found.containsKey(id)) found.put(id, new JSONObject().put("identifier", id).put("name", account.isEmpty() ? "设备联系人 / Device contacts" : account));
+                if (!found.containsKey(id)) found.put(id, new JSONObject().put("identifier", id).put("name", account.isEmpty() ? "Контакты устройства" : account));
             }
         }
-        if (found.isEmpty()) found.put("local", new JSONObject().put("identifier", "local").put("name", "设备联系人 / Device contacts"));
+        if (found.isEmpty()) found.put("local", new JSONObject().put("identifier", "local").put("name", "Контакты устройства"));
         return new JSONArray(found.values());
     }
     private JSONArray groups(JSONObject p) throws Exception {
@@ -1117,8 +1117,8 @@ public final class AndroidServices {
                 try { activity.startIntentSenderForResult(MediaStore.createDeleteRequest(resolver, values).getIntentSender(), code, null, 0, 0, 0); }
                 catch (Exception error) { requests.remove(code); throw error; }
             } else {
-                AlertDialog dialog = new AlertDialog.Builder(activity).setTitle("删除照片 / Delete photos").setMessage("删除 " + values.size() + " 张照片？此操作无法撤销。")
-                        .setNegativeButton("取消", (d, which) -> fail(r.id, new Exception("User cancelled photo deletion")))
+                AlertDialog dialog = new AlertDialog.Builder(activity).setTitle("Удаление фотографий").setMessage("Удалить " + values.size() + " фотографий? Это действие нельзя отменить.")
+                        .setNegativeButton("Отмена", (d, which) -> fail(r.id, new Exception("Пользователь отменил удаление фотографий")))
                         .setPositiveButton("删除", (d, which) -> { r.uris = values; removeLegacyPhotos(r); }).create(); show(r, dialog);
             }
         } catch (Exception error) { fail(r.id, error); }
@@ -1196,7 +1196,7 @@ public final class AndroidServices {
             NumberPicker minutes = new NumberPicker(activity); minutes.setMinValue(0); minutes.setMaxValue(59);
             int seconds = p.optInt("countdownDuration"); if (seconds < 0 || seconds > 86399) throw new Exception("Countdown duration must be between 0 and 86399 seconds");
             hours.setValue(seconds / 3600); minutes.setValue(seconds % 3600 / 60); panel.addView(hours); panel.addView(minutes);
-            show(r, new AlertDialog.Builder(activity).setTitle("倒计时 / Countdown: 小时 · 分钟").setView(panel).setPositiveButton("选择", (dialog, which) -> finish(r.id, hours.getValue() * 3600 + minutes.getValue() * 60)).setNegativeButton("取消", (dialog, which) -> fail(r.id, new Exception("User cancelled countdown picker"))).create()); return;
+            show(r, new AlertDialog.Builder(activity).setTitle("Обратный отсчёт: часы · минуты").setView(panel).setPositiveButton("Выбрать", (dialog, which) -> finish(r.id, hours.getValue() * 3600 + minutes.getValue() * 60)).setNegativeButton("Отмена", (dialog, which) -> fail(r.id, new Exception("Пользователь отменил настройку обратного отсчёта"))).create()); return;
         }
         Calendar initial = Calendar.getInstance(); initial.setTimeInMillis(p.optLong("initialDate", System.currentTimeMillis()));
         if (p.has("minimumDate") && !p.isNull("minimumDate") && p.has("maximumDate") && !p.isNull("maximumDate") && p.getLong("maximumDate") < p.getLong("minimumDate")) throw new Exception("Maximum date precedes minimum date");
@@ -1257,7 +1257,7 @@ public final class AndroidServices {
             Intent intent = new Intent(streams.size() > 1 ? Intent.ACTION_SEND_MULTIPLE : Intent.ACTION_SEND).setType(mime).putExtra(Intent.EXTRA_TEXT, String.join("\n", text));
             if (streams.size() == 1) intent.putExtra(Intent.EXTRA_STREAM, streams.get(0)); else if (streams.size() > 1) intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, streams);
             if (!streams.isEmpty()) { ClipData clip = ClipData.newRawUri("Shared attachment", streams.get(0)); for (int i = 1; i < streams.size(); i++) clip.addItem(new ClipData.Item(streams.get(i))); intent.setClipData(clip); intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION); }
-            Intent chooser = Intent.createChooser(intent, "分享 / Share").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            Intent chooser = Intent.createChooser(intent, "Поделиться").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             main.post(() -> {
                 if (!active.contains(r.id)) { for (Uri uri : streams) deleteShared(uri); return; }
                 try { activity.startActivity(chooser); finish(r.id, new JSONObject().put("status", "shareChooserOpened").put("sent", JSONObject.NULL)); }
