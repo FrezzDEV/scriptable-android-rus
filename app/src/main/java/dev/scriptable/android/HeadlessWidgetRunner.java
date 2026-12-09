@@ -22,7 +22,7 @@ final class HeadlessWidgetRunner {
         services=new AndroidServices(context,new AndroidServices.Callback(){public void resolve(String id,Object value){reply(id,true,value);}public void reject(String id,Exception e){reply(id,false,e.getMessage());}});
         web.getSettings().setJavaScriptEnabled(true);web.getSettings().setDomStorageEnabled(true);web.getSettings().setAllowFileAccess(false);web.getSettings().setAllowContentAccess(false);web.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);web.addJavascriptInterface(new Bridge(),"Android");
         web.setWebViewClient(new WebViewClient(){@Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r){return NativeResources.response(r.getUrl());}@Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return !NativeResources.isLocal(r.getUrl());}@Override public void onPageFinished(WebView v,String url){if(!url.endsWith("/headless.html"))return;web.evaluateJavascript("window.__runWidget("+script+","+JSONObject.quote(config.optString("parameter",""))+","+JSONObject.quote(config.optString("family","medium"))+","+config.optInt("widgetId")+")",null);}});
-        web.onResume();web.loadUrl(NativeResources.ORIGIN+"/assets/headless.html");main.postDelayed(()->finish("后台脚本超过 90 秒，已停止"),90000);
+        web.onResume();web.loadUrl(NativeResources.ORIGIN+"/assets/headless.html");main.postDelayed(()->finish("Фоновый сценарий выполнялся более 90 секунд и был остановлен"),90000);
     }catch(Exception e){finish(e.getMessage());}});}
     private JSONObject bootstrap()throws Exception{
         android.util.DisplayMetrics m=context.getResources().getDisplayMetrics();android.os.BatteryManager battery=(android.os.BatteryManager)context.getSystemService(Context.BATTERY_SERVICE);int level=battery.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY);
@@ -45,13 +45,13 @@ final class HeadlessWidgetRunner {
                 else if(action.equals("cloud.sync"))result=NativeCloudFolder.sync(context,data);
                 else if(action.equals("runtime.start"))result=true;
                 else if(action.equals("runtime.finish")||action.equals("runtime.cancel")){for(HttpURLConnection c:connections.keySet())c.disconnect();result=true;}
-                else throw new Exception("后台小组件无法显示界面或使用剪贴板："+action);
+                else throw new Exception("Фоновый виджет не может отображать интерфейс или использовать буфер обмена: "+action);
                 reply(requestId,true,result);
             }catch(Exception e){reply(requestId,false,e.getMessage());}});
         }catch(Exception e){if(id!=null)reply(id,false,e.getMessage());}}
-        @JavascriptInterface public void widgetDone(String raw){try{JSONObject p=new JSONObject(raw);finish(p.optBoolean("ok")?null:p.optString("error","脚本失败"));}catch(Exception e){finish(e.getMessage());}}
+        @JavascriptInterface public void widgetDone(String raw){try{JSONObject p=new JSONObject(raw);finish(p.optBoolean("ok")?null:p.optString("error","Ошибка сценария"));}catch(Exception e){finish(e.getMessage());}}
     }
     private void reply(String id,boolean ok,Object value){if(!pending.remove(id)||ended)return;try{String encoded=new JSONArray().put(value==null?JSONObject.NULL:value).toString();encoded=encoded.substring(1,encoded.length()-1);final String js="window.__nativeResolve("+JSONObject.quote(id)+","+ok+","+encoded+")";main.post(()->{if(!ended&&web!=null)web.evaluateJavascript(js,null);});}catch(Exception e){finish(e.getMessage());}}
-    void stop(){finish("后台任务被安卓系统停止");}
+    void stop(){finish("Фоновая задача остановлена системой Android");}
     private void finish(String error){main.post(()->{if(ended)return;ended=true;if(services!=null)services.close();for(HttpURLConnection c:connections.keySet())c.disconnect();connections.clear();pending.clear();io.shutdownNow();if(web!=null){web.removeJavascriptInterface("Android");web.stopLoading();web.destroy();web=null;}if(token!=null)NativeResources.unregister(token);done.accept(error);});}
 }
