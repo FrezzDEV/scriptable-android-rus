@@ -18,7 +18,7 @@
       "-presentAlert",
       "-presentSheet"
     ],
-    "code": "const a=new Alert(); a.title='ввод';\nconst field=a.addTextField('имя','朋友');\nfield.setDefaultKeyboard(); a.addAction('Подтвердить');\nif(await a.presentAlert()===0) console.log(field.text);",
+    "code": "const a=new Alert(); a.title='ввод';\nconst field=a.addTextField('имя','друг');\nfield.setDefaultKeyboard(); a.addAction('Подтвердить');\nif(await a.presentAlert()===0) console.log(field.text);",
     "limit": "Нативное диалоговое окно Android: не более 12 действий и 8 полей ввода. Поля доступны для presentAlert; presentSheet не поддерживает поля ввода.",
     "source": "https://docs.scriptable.app/alert/"
   },
@@ -119,7 +119,7 @@
       "-open",
       "-getURL"
     ],
-    "code": "const callback=new CallbackURL('myapp://action');\ncallback.addParameter('mode','example');\nconsole.log(callback.getURL());\n// Подтвердить目标应用后再调用 await callback.open()。",
+    "code": "const callback=new CallbackURL('myapp://action');\ncallback.addParameter('mode','example');\nconsole.log(callback.getURL());\n// // Убедитесь, что целевое приложение установлено, прежде чем вызывать await callback.open().",
     "limit": "Целевое приложение должно поддерживать x-callback-url. Для проверки обратного вызова используется токен сеанса; максимальное время ожидания — две минуты.",
     "source": "https://docs.scriptable.app/callbackurl/"
   },
@@ -321,7 +321,7 @@
       "-useLongTimeStyle",
       "-useFullTimeStyle"
     ],
-    "code": "const f=new DateFormatter(); f.locale='zh-CN';\nf.dateFormat='yyyy-MM-dd HH:mm';\nconsole.log(f.string(new Date()));\nconsole.log(f.date('2026-10-09 10:30'));",
+    "code": "const f=new DateFormatter(); f.locale='ru-RU';\nf.dateFormat='yyyy-MM-dd HH:mm';\nconsole.log(f.string(new Date()));\nconsole.log(f.date('2026-10-09 10:30'));",
     "limit": "Android использует нативные форматы и разбор ICU; браузерный предпросмотр поддерживает распространённые форматы. Отображение зависит от шрифта, языка и календаря системы.",
     "source": "https://docs.scriptable.app/dateformatter/"
   },
@@ -698,7 +698,7 @@
       "-addFileAttachment",
       "-addDataAttachment"
     ],
-    "code": "const message=new Message();message.body='Привет';\n// 设置 recipients 后，手动调用 await message.send()。\nconsole.log(message.body);",
+    "code": "const message=new Message();message.body='Привет';\n// Укажите получателей, затем вручную вызовите await message.send().\nconsole.log(message.body);",
     "limit": "Открывается внешнее приложение SMS. Фоновая скрытая отправка не выполняется. Поддержка вложений зависит от выбранного приложения.",
     "source": "https://docs.scriptable.app/message/"
   },
@@ -711,7 +711,7 @@
       "filename",
       "exports"
     ],
-    "code": "if(typeof module!==\"undefined\"){module.exports={double:value=>value*2};console.log(module.filename);}else{console.log(\"此Сценарий可作为 CommonJS 模块，由其他Сценарий通过 importModule 加载。\");}",
+    "code": "if(typeof module!==\"undefined\"){module.exports={double:value=>value*2};console.log(module.filename);}else{console.log(\"Этот сценарий можно использовать как модуль CommonJS и загружать из других сценариев через importModule.\");}",
     "limit": "module доступен только в CommonJS-модулях, загруженных через importModule. Сначала сохраните пример, затем вызовите importModule(\"module example\") из другого сценария.",
     "source": "https://docs.scriptable.app/module/"
   },
@@ -908,7 +908,7 @@
       "-useNamedDateTimeStyle",
       "-useNumericDateTimeStyle"
     ],
-    "code": "const f=new RelativeDateTimeFormatter();f.locale='zh-CN';\nconsole.log(f.string(new Date(Date.now()-3600000),new Date()));",
+    "code": "const f=new RelativeDateTimeFormatter();f.locale='ru-RU';\nconsole.log(f.string(new Date(Date.now()-3600000),new Date()));",
     "limit": "Тип доступен в изолированной среде выполнения сценариев. В списке элементов отдельно указаны свойства, методы экземпляра и статические методы.",
     "source": "https://docs.scriptable.app/relativedatetimeformatter/"
   },
@@ -1005,7 +1005,7 @@
       "+openInApp",
       "+open"
     ],
-    "code": "// 在点击运行前Подтвердить目标网址。\nawait Safari.openInApp('https://docs.scriptable.app/');",
+    "code": "// Перед запуском проверьте адрес целевой страницы.\nawait Safari.openInApp('https://docs.scriptable.app/');",
     "limit": "Внешний браузер выбирается системой. Встроенная веб-страница показывается в изолированном WebView без нативного моста.",
     "source": "https://docs.scriptable.app/safari/"
   },
@@ -1020,7 +1020,7 @@
       "+setShortcutOutput",
       "+setWidget"
     ],
-    "code": "console.log(Script.name());\nScript.setShortcutOutput({message:'完成'});\nScript.complete();",
+    "code": "console.log(Script.name());\nScript.setShortcutOutput({message:'Готово'});\nScript.complete();",
     "limit": "Обычный запуск на переднем плане ограничен 30 минутами; сценарий виджета — 60 секундами, дополнительный watchdog — 90 секунд. Вывод ярлыков адаптирован для Android и не подключает Siri.",
     "source": "https://docs.scriptable.app/script/"
   },
@@ -1055,7 +1055,7 @@
     "members": [
       "+present"
     ],
-    "code": "await ShareSheet.present(['来自 '+Script.name()+' 的文字']);",
+    "code": "await ShareSheet.present(['От '+Script.name()+' текст']);",
     "limit": "Используется системное меню отправки Android, до 20 элементов. Окончательный способ обработки выбирает принимающее приложение.",
     "source": "https://docs.scriptable.app/sharesheet/"
   },
@@ -1081,7 +1081,7 @@
     "members": [
       "+speak"
     ],
-    "code": "Speech.speak('Привет，欢迎使用安卓Сценарий。','zh-CN');",
+    "code": "Speech.speak('Привет! Добро пожаловать в приложение сценариев для Android.','ru-RU');",
     "limit": "Требуется системный движок синтеза речи и языковые данные для выбранного языка.",
     "source": "https://docs.scriptable.app/speech/"
   },
@@ -1126,7 +1126,7 @@
       "-invalidate",
       "+schedule"
     ],
-    "code": "Timer.schedule(500,false,()=>{console.log('500 毫秒');Script.complete();});",
+    "code": "Timer.schedule(500,false,()=>{console.log('500 мс');Script.complete();});",
     "limit": "Действует только во время текущего сценария; время указывается в миллисекундах. Активный запуск ограничен 30 минутами. Для постоянных фоновых задач используйте уведомления или обновление виджетов.",
     "source": "https://docs.scriptable.app/timer/"
   },
@@ -1169,7 +1169,7 @@
       "-centerAligned",
       "-rightAligned"
     ],
-    "code": "const table=new UITable(),row=new UITableRow();\nrow.addCell(UITableCell.text('标题','副标题'));\ntable.addRow(row);await table.present();",
+    "code": "const table=new UITable(),row=new UITableRow();\nrow.addCell(UITableCell.text('Заголовок','Подзаголовок'));\ntable.addRow(row);await table.present();",
     "limit": "Тип доступен в изолированной среде выполнения сценариев. В списке элементов отдельно указаны свойства, методы экземпляра и статические методы.",
     "source": "https://docs.scriptable.app/uitablecell/"
   },
