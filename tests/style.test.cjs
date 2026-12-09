@@ -13,7 +13,7 @@ let browser;
   for (let i = 0; i < 60; i++) { try { if ((await fetch(base)).ok) break; } catch (_) {} await delay(100); }
   const chrome = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
   browser = await chromium.launch({ headless: true, ...(fs.existsSync(chrome) ? { executablePath: chrome } : {}) });
-  const page = await browser.newPage({ viewport: { width: 360, height: 800 }, deviceScaleFactor: 1, locale: 'zh-CN' });
+  const page = await browser.newPage({ viewport: { width: 360, height: 800 }, deviceScaleFactor: 1, locale: 'ru-RU' });
   const errors = []; page.on('pageerror', error => errors.push(error.message));
   fs.mkdirSync(output, { recursive: true });
   await page.goto(base); await page.waitForSelector('.script-card');
