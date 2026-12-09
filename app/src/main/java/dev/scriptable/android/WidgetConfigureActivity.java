@@ -32,10 +32,10 @@ public final class WidgetConfigureActivity extends Activity {
             Spinner script = new Spinner(this); script.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, names)); panel.addView(script);
             EditText parameter = new EditText(this); parameter.setHint("Параметр виджета (args.widgetParameter)"); parameter.setSingleLine(false); panel.addView(parameter);
             String[] familyValues = {"small", "medium", "large", "extraLarge", "accessoryCircular", "accessoryRectangular", "accessoryInline"};
-            Spinner family = new Spinner(this); family.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, new String[]{"Маленький", "Средний", "Большой", "特Большой", "Круглый (адаптация для рабочего стола)", "Прямоугольный (адаптация для рабочего стола)", "Одна строка (адаптация для рабочего стола)"})); family.setSelection(1); panel.addView(family);
+            Spinner family = new Spinner(this); family.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, new String[]{"Маленький", "Средний", "Большой", "Очень большой", "Круглый (адаптация для рабочего стола)", "Прямоугольный (адаптация для рабочего стола)", "Одна строка (адаптация для рабочего стола)"})); family.setSelection(1); panel.addView(family);
             for (int i = 0; i < scripts.length(); i++) if (scripts.getJSONObject(i).optString("id").equals(getSharedPreferences("widget-preview", MODE_PRIVATE).getString("script." + widgetId, ""))) script.setSelection(i);
             parameter.setText(getSharedPreferences("widget-preview", MODE_PRIVATE).getString("parameter." + widgetId, "")); String selectedFamily = getSharedPreferences("widget-preview", MODE_PRIVATE).getString("family." + widgetId, "medium"); for (int i = 0; i < familyValues.length; i++) if (selectedFamily.equals(familyValues[i])) family.setSelection(i);
-            Button save = new Button(this); save.setText("添加 / 保存Маленький组件"); panel.addView(save); save.setOnClickListener(view -> {
+            Button save = new Button(this); save.setText("Добавить / сохранить виджет"); panel.addView(save); save.setOnClickListener(view -> {
                 try { JSONObject chosen = scripts.getJSONObject(script.getSelectedItemPosition()); ScriptWidgetProvider.configure(this, widgetId, chosen.getString("id"), parameter.getText().toString(), familyValues[family.getSelectedItemPosition()]); setResult(RESULT_OK, result); finish(); }
                 catch (Exception error) { hint.setText(error.getMessage()); }
             });
